@@ -19,7 +19,7 @@ Firebase è il database condiviso: nomi delle maschere, personale GRES, turni, c
 
 1. **Build → Authentication → Inizia**.
 2. Scheda **Metodo di accesso** → **Email/password** → attiva **Email/password** e anche **Link via email (accesso senza password)** → Salva.
-3. Scheda **Impostazioni → Domini autorizzati**: `localhost` c'è già. Quando il sito sarà su GitHub Pages aggiungi `TUONOME.github.io`.
+3. Scheda **Impostazioni → Domini autorizzati**: `localhost` c'è già. Quando il sito sarà su GitHub Pages aggiungi `mef52.github.io`.
 
 Le email di accesso arrivano da Firebase (mittente `noreply@…firebaseapp.com`): avvisa i colleghi di controllare lo spam la prima volta. Il piano gratuito ha un limite giornaliero di email di accesso. Basta però entrare una volta: poi l'accesso resta valido su quel dispositivo.
 
@@ -31,7 +31,7 @@ Le email di accesso arrivano da Firebase (mittente `noreply@…firebaseapp.com`)
 
 Questi valori **non sono segreti**: identificano il progetto e sono visibili a chiunque apra il sito. I dati sono protetti dalle regole del punto 2, che fanno entrare solo le email ammesse.
 
-Facoltativo, per una protezione in più: in <https://console.cloud.google.com> → **API e servizi → Credenziali** → la chiave "Browser key" → **Limitazioni delle applicazioni: referrer HTTP** → aggiungi `https://TUONOME.github.io/*` e `http://localhost:8765/*`.
+Facoltativo, per una protezione in più: in <https://console.cloud.google.com> → **API e servizi → Credenziali** → la chiave "Browser key" → **Limitazioni delle applicazioni: referrer HTTP** → aggiungi `https://mef52.github.io/*` e `http://localhost:8765/*`.
 
 ## 5. Decidi chi può entrare
 

@@ -2,7 +2,7 @@
 
 Sito e app per Android con il programma degli eventi di **gres art 671** e **gres+** (Bergamo). Per i colleghi ci sono anche le maschere, il personale GRES, i turni, il Calendario progetti e gli orari di lavoro.
 
-- **Indirizzo:** `https://TUONOME.github.io/gres-eventi/` (GitHub Pages, HTTPS)
+- **Indirizzo:** `https://mef52.github.io/gres-eventi/` (GitHub Pages, HTTPS)
 - **Programma eventi:** `events.json`, aggiornato in automatico dal mercoledì alla domenica alle 9:00 (ora di Roma)
 - **Dati dei colleghi:** nel database Firebase (Firestore, server a Milano), visibili solo a chi ha fatto l'accesso con un'email ammessa
 - **Fuso orario:** sempre Europe/Rome. Tema chiaro dalle 8:00 alle 17:00, scuro dalle 17:00 alle 8:00.
