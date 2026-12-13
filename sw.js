@@ -4,7 +4,7 @@
    - caratteri di Google Fonts: copia salvata, aggiornata in sottofondo.
    Il database (Firestore) e l'accesso non passano di qui: hanno una loro cache offline.
    Quando cambi questo file, aumenta VERSIONE. */
-const VERSIONE = "v1";
+const VERSIONE = "v2";
 const CACHE = "gres-" + VERSIONE;
 const FB = "https://www.gstatic.com/firebasejs/10.14.1/";
 const BASE = [
