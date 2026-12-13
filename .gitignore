@@ -1,0 +1,9 @@
+# Dati con nomi di colleghi e orari: non vanno MAI nel repository (che è pubblico)
+dati-privati/
+backup/
+backup-*.json
+seed-data.json
+# copia della pagina originale dell'artefatto
+originale/
+# impostazioni locali di Claude (percorsi di questo PC)
+.claude/

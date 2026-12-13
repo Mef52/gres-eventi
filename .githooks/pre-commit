@@ -1,0 +1,15 @@
+#!/bin/sh
+# Blocca il commit se events.json è nel commit e non supera la verifica.
+# Si attiva una volta sola con:  git config core.hooksPath .githooks
+if git diff --cached --name-only | grep -qx 'events.json'; then
+  tmp="$(mktemp)"
+  git show :events.json > "$tmp"
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File strumenti/verifica-eventi.ps1 -File "$tmp"
+  esito=$?
+  rm -f "$tmp"
+  if [ $esito -ne 0 ]; then
+    echo "Commit annullato: correggi events.json e riprova."
+    exit 1
+  fi
+fi
+exit 0

@@ -1,0 +1,1482 @@
+<!doctype html><html lang="it"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Eventi gres art 671 e gres+</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Programma eventi di gres art 671 e gres+ (Bergamo), maschere, personale GRES, turni e calendario progetti.">
+<meta name="theme-color" content="#2340c9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eventi GRES">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icone/favicon-48.png">
+<link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: elenco maschere in cima, poi il programma per giorno; ogni giorno ha il blocco dei turni e le schede evento (chiuse: orario, titolo, prenotazione; aperte: spiegazione, prenotazione, maschere in turno). */
+:root{
+  --bg:#f3efe7; --surface:#fffdf8; --ink:#1b2030; --muted:#5b6074; --line:#ddd4c6;
+  --c671:#2340c9; --c671-bg:#e4e9fd; --plus:#bf5416; --plus-bg:#fbe7d6; --proj:#0d7766; --proj-bg:#d9f0ea;
+  --soft:#ece5d9; --warn:#a1301a;
+  --r:6px;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13151c; --surface:#1d202a; --ink:#ecebf2; --muted:#a3a6b8; --line:#333748;
+    --c671:#94a9ff; --c671-bg:#222b55; --plus:#f4a26b; --plus-bg:#3b2b21; --proj:#5cd3bf; --proj-bg:#17332e;
+    --soft:#272b38; --warn:#ff9f86; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13151c; --surface:#1d202a; --ink:#ecebf2; --muted:#a3a6b8; --line:#333748;
+  --c671:#94a9ff; --c671-bg:#222b55; --plus:#f4a26b; --plus-bg:#3b2b21; --proj:#5cd3bf; --proj-bg:#17332e;
+  --soft:#272b38; --warn:#ff9f86; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  padding-block:32px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:20px}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,7vw,64px);line-height:.98;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1 .p671{color:var(--c671)} h1 .pplus{color:var(--plus)}
+.lead{margin:0;max-width:62ch;color:var(--muted)}
+.chip{font:600 14px var(--f-body);color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:var(--r);padding:7px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+:is(.chip,.btn,input,select,a,summary):focus-visible{outline:3px solid var(--c671);outline-offset:2px}
+.rdet>summary{cursor:pointer;list-style:none}
+.rdet>summary::-webkit-details-marker{display:none}
+.rdet>summary.rhead{align-items:center;flex-wrap:nowrap}
+.rdet>summary h2{flex:0 1 auto}
+.rdet>summary .count{flex:1 1 auto}
+.cnt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.dpick{display:flex;gap:6px;align-items:center}
+.calbtn{position:relative;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:var(--r);padding:5px 10px;font:600 13px var(--f-body);color:var(--ink);cursor:pointer}
+.calbtn:focus-within{outline:3px solid var(--c671);outline-offset:2px}
+.calbtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.dclr{font:600 16px/1 var(--f-body);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:var(--r);padding:4px 9px;cursor:pointer}
+.count{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+
+.roster{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.roster h2{font-family:var(--f-display);font-weight:800;font-size:24px;margin:0;letter-spacing:-.01em}
+.roster p{margin:0;color:var(--muted);max-width:66ch;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input[type=text]{flex:1 1 200px;min-width:0}
+input,select{font:400 15px var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r);padding:8px 10px;min-width:0}
+input:focus,select:focus{border-color:var(--ink)}
+.btn{font:600 14px var(--f-body);color:var(--bg);background:var(--ink);border:0;border-radius:var(--r);padding:9px 14px;cursor:pointer}
+.btn:hover{opacity:.88}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.names{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.names li{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:3px 4px 3px 10px;font-size:14px}
+.names li small{color:var(--muted);font-size:12px}
+.names button{border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:0 6px}
+.names button:hover:not(:disabled){color:var(--ink)}
+.names button:disabled{opacity:.35;cursor:not-allowed}
+.empty{font-size:14px;color:var(--muted)}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.day{display:flex;flex-direction:column;gap:10px}
+.day-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.day-h h2{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4vw,30px);margin:0;letter-spacing:-.01em}
+.day-h span{font-size:14px;color:var(--muted)}
+.label{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;display:block}
+
+/* turni del giorno */
+.dshifts{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.shiftlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.shiftlist li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:6px 6px 6px 10px}
+.shiftlist .st{font-family:var(--f-mono);font-size:14px}
+.shiftlist .nms{display:flex;flex-wrap:wrap;gap:5px}
+.nm{font-weight:600;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:0 7px}
+.shiftlist .sx{color:var(--muted);font-size:13px}
+.shiftlist .warn{color:var(--warn);font-size:13px;font-weight:600}
+.shiftlist button{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:2px 8px}
+.shiftlist button:hover{color:var(--ink)}
+.dsd{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+.dsd>summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dsd>summary::-webkit-details-marker{display:none}
+.dsd .dsbody{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.shiftlist .pen{margin-left:auto;display:inline-flex;align-items:center;padding:4px 8px}
+.shiftlist .pen+button{margin-left:0}
+.shiftlist li.edit{padding:10px}
+.shiftlist li.edit>form{flex:1 1 100%;min-width:0}
+.shiftlist li.edit .btn{margin-left:0;font-size:14px;color:var(--bg);background:var(--ink);padding:9px 14px}
+.shiftlist li.edit .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tag.editable{cursor:pointer;touch-action:manipulation}
+.vsel{font:inherit;font-size:13px}
+.xhint{font-size:12.5px;color:var(--muted)}
+.fmsg.ok{color:var(--muted)}
+.addshift>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
+.addshift[open]>summary{margin-bottom:10px}
+.sform{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.sform label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.sform .grow{flex:1 1 140px}
+.picks{border:0;margin:0;padding:0;flex:1 1 100%;min-width:0}
+.picks legend{padding:0}
+.pickrow{display:flex;flex-wrap:wrap;gap:6px}
+.pickrow label{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:4px 10px;cursor:pointer}
+.fmsg{font-size:13px;color:var(--warn);flex:1 1 100%;min-height:0}
+
+/* schede evento */
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.ev>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr) 28px;align-items:stretch}
+.ev>summary::-webkit-details-marker{display:none}
+.when{padding:14px 16px;border-right:1px solid var(--line);background:var(--soft);display:flex;flex-direction:column;gap:2px}
+.times{display:flex;flex-direction:column}
+.time{font-family:var(--f-mono);font-weight:500;font-size:17px;line-height:1.35}
+.wsub{font-size:12.5px;color:var(--muted)}
+.sinfo{padding:12px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:600 12px var(--f-body);letter-spacing:.03em;border:1.5px solid currentColor;padding:1px 8px;border-radius:var(--r)}
+.tag.t671{color:var(--c671)} .tag.tplus{color:var(--plus)}
+.tag.tq{color:var(--muted);border-style:dashed}
+.tag.kind{color:var(--muted);border-color:var(--line)}
+h3{font-family:var(--f-display);font-weight:800;font-size:clamp(19px,3.2vw,24px);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bk{font:600 13px var(--f-body);padding:2px 9px;border-radius:var(--r)}
+.bk.need{background:var(--ink);color:var(--bg)}
+.bk.free{border:1.5px solid var(--ink);color:var(--ink)}
+.mc{font-size:13px;color:var(--muted)}
+.chev{display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.chev::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.ev[open]>summary .chev::before{transform:rotate(-135deg) translateY(-2px)}
+.ev[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:16px 20px 20px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sub{margin:0;color:var(--muted);font-size:15px}
+.desc p:not(.label){margin:0 0 8px;max-width:66ch}
+.desc p:last-child{margin-bottom:0}
+.book,.evshifts{border-top:1px dashed var(--line);padding-top:12px}
+.book p:not(.label){margin:0 0 6px;max-width:66ch}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.links a{font:600 14px var(--f-body);color:var(--bg);background:var(--ink);border-radius:var(--r);padding:8px 14px;text-decoration:none}
+.links a:hover{opacity:.88}
+.mail{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mail code{font-family:var(--f-mono);font-size:14px;background:var(--soft);padding:3px 8px;border-radius:var(--r);user-select:all}
+/* eventi non sul sito */
+.xsec>details>summary{cursor:pointer;font-weight:600;font-size:15px}
+.xform{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:12px}
+.xform>label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.xform>.grow{flex:1 1 180px}
+.xform>.full{flex:1 1 100%}
+.xact{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 100%}
+.xn{display:flex;flex-wrap:wrap;gap:5px}
+.xwarn{color:var(--warn);font-size:13px;font-weight:600;margin:0}
+.tag.priv{color:var(--warn)}
+.tag.area{color:var(--ink);border-color:var(--line)}
+.contacts{display:flex;flex-direction:column;gap:12px}
+.contacts h2{font-family:var(--f-display);font-weight:800;font-size:24px;margin:0;letter-spacing:-.01em}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{border-top:2px solid var(--ink);padding-top:16px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+footer a{color:var(--ink)}
+.status{font-size:13px}
+@media (max-width:640px){
+  .ev>summary{grid-template-columns:minmax(0,1fr) 28px}
+  .when{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:10px 16px}
+  .times{flex-direction:row;gap:12px;flex-wrap:wrap}
+  .body{padding:16px}
+  .roster{padding:16px}
+}
+
+/* ritocco grafico: stesse forme, stessi ritmi e stessa freccia ovunque */
+.wrap{gap:26px}
+.day{gap:12px}
+.day-h{border-bottom:2px solid var(--ink);padding-bottom:6px}
+.day-h h2{font-size:clamp(22px,4vw,28px)}
+.day-h span{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.roster,.dsd,.ev,.cbox{box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.roster{padding:16px 20px;gap:12px}
+.chip{border-radius:999px;padding:7px 16px;border-width:1.5px;transition:background .12s,color .12s}
+.chip:not([aria-pressed="true"]):hover{background:var(--soft)}
+.chips{gap:8px}
+.cnt{gap:8px}
+.calbtn{border-radius:999px;padding:6px 14px}
+.dclr{border-radius:999px;padding:5px 11px}
+.btn{border-radius:var(--r);padding:9px 16px}
+.tag{border-radius:4px;padding:1px 9px}
+.bk{border-radius:4px;padding:3px 10px}
+.ev{overflow:hidden}
+.ev>summary{grid-template-columns:168px minmax(0,1fr) 36px}
+.when{padding:16px 16px;gap:4px}
+.time{font-size:16px;white-space:nowrap}
+.sinfo{padding:14px 12px 14px 20px;gap:8px}
+.ev:hover{border-color:var(--muted)}
+.ev[open]{border-color:var(--muted)}
+.body{padding:18px 24px 22px 24px;gap:16px}
+.dsd{padding:0}
+.dsd>summary{padding:12px 16px}
+.dsd .dsbody{margin:0;padding:0 16px 16px}
+.dsd[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+.shiftlist li{border-radius:var(--r)}
+.nm{border-radius:4px}
+.addshift>summary{list-style:none;display:flex;align-items:center;gap:8px}
+.addshift>summary::-webkit-details-marker{display:none}
+.rdet{padding:0}
+.rdet>summary.rhead{padding:14px 20px}
+.rdet>*:not(summary){margin-left:20px;margin-right:20px}
+.rdet[open]>*:last-child{margin-bottom:18px}
+.rdet[open]>summary{border-bottom:1px solid var(--line);margin-bottom:2px}
+.rdet:not([open])>summary.rhead{padding-block:16px}
+.xsec{gap:12px}
+/* freccia unica per tutte le tendine */
+.dsd>summary::after,.rdet>summary::after,.addshift>summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+.addshift>summary::before{order:-1}
+.dsd[open]>summary::after,.rdet[open]>summary::after,.addshift[open]>summary::before{transform:rotate(45deg)}
+.rdet>summary::after{margin-left:auto}
+.xsec>details>summary{display:flex;align-items:center;gap:8px;list-style:none}
+.xsec>details>summary::-webkit-details-marker{display:none}
+.xsec>details>summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+.xsec>details[open]>summary::before{transform:rotate(45deg)}
+.contacts{gap:14px}
+footer{border-top:2px solid var(--ink)}
+@media (max-width:640px){
+  .ev>summary{grid-template-columns:minmax(0,1fr) 36px}
+  .sinfo{padding:14px 8px 14px 16px}
+  .body{padding:16px}
+  .rdet>*:not(summary){margin-left:16px;margin-right:16px}
+  .rdet>summary.rhead{padding:14px 16px}
+  .wrap{gap:22px}
+}
+
+/* ritocco 2: schede evento a due colonne, tendine nomi più compatte */
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.rdet>summary.rhead,.rdet:not([open])>summary.rhead{padding:10px 16px}
+.rdet h2{font-size:18px}
+.rdet>*:not(summary){margin-left:16px;margin-right:16px}
+.rdet[open]>*:last-child{margin-bottom:14px}
+.rdet{gap:8px}
+.rdet>p{font-size:13px;line-height:1.4}
+.rdet .row{gap:6px}
+.rdet .row input[type=text]{padding:6px 10px;font-size:14px}
+.rdet .row .btn{padding:6px 14px}
+.rdet .names{gap:5px}
+.rdet .names li{font-size:13px;padding:1px 3px 1px 8px;gap:5px}
+.rdet .names li small{font-size:11px}
+.rdet .names button{font-size:16px;padding:0 4px}
+.ev>summary .chev::before{width:7px;height:7px;transform:rotate(-45deg)}
+.ev[open]>summary .chev::before{transform:rotate(45deg)}
+.body:has(>.desc){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px 32px;align-items:start}
+.body:has(>.desc)>.sub,.body:has(>.desc)>.xhint{grid-column:1/-1;margin:0}
+.body:has(>.desc)>.desc{grid-column:1;grid-row:span 2;padding-right:32px;border-right:1px solid var(--line)}
+.body:has(>.desc)>.book{grid-column:2;border-top:0;padding-top:0}
+.body:has(>.desc)>.evshifts{grid-column:2}
+.body>.xhint{font-size:13px}
+@media (max-width:760px){
+  .rgrid{grid-template-columns:1fr}
+  .body:has(>.desc){display:flex}
+  .body:has(>.desc)>.desc{padding-right:0;border-right:0}
+  .body:has(>.desc)>.book{border-top:1px dashed var(--line);padding-top:12px}
+}
+.rdet>summary.rhead{min-height:48px;padding-block:0!important}
+.rdet .row+.names{margin-top:2px}
+.bar{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px}
+textarea{font:400 15px var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:2px;padding:8px 10px;min-width:0;width:100%;resize:vertical;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap;border-radius:var(--r)}
+textarea:focus{border-color:var(--ink);outline:0}
+.cbox{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c671);border-radius:var(--r);padding:14px 18px 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.cbox.ccafe{border-top-color:var(--plus)}
+.cbox h3{font-size:20px}
+.cgroup{display:flex;flex-direction:column;gap:6px}
+.cgroup .label{margin:0}
+.clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.clist li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab lab" "val btn";align-items:center;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line)}
+.clist li:first-child{border-top:0;padding-top:2px}
+.clab{grid-area:lab;font-size:13px;color:var(--muted)}
+.clist code{grid-area:val;font-family:var(--f-mono);font-size:15px;overflow-wrap:anywhere;user-select:all}
+.cbtn{grid-area:btn;padding:5px 12px;font-size:13px}
+#list{width:100%;max-width:100%;margin:0}
+.day{width:100%}
+
+/* ---- colori e calendario a tendina ---- */
+.dpick{position:relative}
+.calbtn{background:var(--surface);font-family:inherit}
+.calbtn:hover{background:var(--soft)}
+.calpop{position:absolute;top:calc(100% + 8px);left:0;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 12px 32px rgba(20,24,40,.22);width:min(310px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chead strong{text-transform:capitalize;font-family:var(--f-display);font-size:17px}
+.cnav{width:34px;height:34px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.cnav:hover:not(:disabled){background:var(--soft)}
+.cnav:disabled{opacity:.35;cursor:not-allowed}
+.cgridm{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cwd{text-align:center;font:500 11px var(--f-mono);color:var(--muted);padding:4px 0}
+.cd{position:relative;height:36px;border:0;background:transparent;color:var(--ink);border-radius:8px;font:500 14px var(--f-body);cursor:pointer}
+.cd:hover:not(:disabled){background:var(--soft)}
+.cd:disabled{opacity:.3;cursor:not-allowed}
+.cd.today{box-shadow:inset 0 0 0 1.5px var(--muted)}
+.cd.has::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--plus)}
+.cd.sel{background:var(--c671);color:var(--bg)}
+.cd.sel.has::after{background:var(--bg)}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cleg{font-size:12px;color:var(--muted)}
+.cfoot .btn{padding:5px 12px;font-size:13px}
+/* turni: assegnazione agli eventi */
+.shiftlist li{border-left:4px solid var(--line)}
+.shiftlist li.sv-671{border-left-color:var(--c671)}
+.shiftlist li.sv-plus{border-left-color:var(--plus)}
+.shiftlist li[draggable=true]{cursor:grab}
+.shiftlist li.dragging{opacity:.5}
+.shiftlist .mv{font:inherit;font-size:13px;padding:3px 6px;max-width:100%;min-width:0;border-radius:var(--r);color:var(--muted)}
+.ev.dropok{outline:3px dashed var(--proj);outline-offset:3px}
+/* colori */
+body{background:var(--bg)}
+h1 .p671{color:var(--c671)} h1 .pplus{color:var(--plus)}
+header{border-bottom-color:var(--c671)}
+.chip{background:var(--surface)}
+.chip[data-f="671"][aria-pressed="true"]{background:var(--c671);border-color:var(--c671);color:#fff}
+.chip[data-f="plus"][aria-pressed="true"]{background:var(--plus);border-color:var(--plus);color:#fff}
+.chip[data-f="cal"][aria-pressed="true"]{background:var(--proj);border-color:var(--proj);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]:not([data-f="all"]){color:#10131a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]:not([data-f="all"]){color:#10131a}}
+.day-h{border-bottom-color:var(--line)}
+.day-h h2{position:relative;padding-left:14px}
+.day-h h2::before{content:"";position:absolute;left:0;top:.22em;bottom:.22em;width:5px;border-radius:3px;background:var(--c671)}
+.tag.t671{background:var(--c671-bg);border-color:transparent}
+.tag.tplus{background:var(--plus-bg);border-color:transparent}
+.tag.area{background:var(--proj-bg);color:var(--proj);border-color:transparent}
+.tag.priv{background:var(--proj-bg)}
+.ev{border-left:5px solid var(--line)}
+.ev.v671{border-left-color:var(--c671)}
+.ev.v671 .when{background:var(--c671-bg)}
+.ev.vplus{border-left-color:var(--plus)}
+.ev.vplus .when{background:var(--plus-bg)}
+.ev.vq{border-left-color:var(--muted)}
+.ev.vx{border-left-color:var(--proj)}
+.ev.vx .when{background:var(--proj-bg)}
+.bk.need{background:var(--c671);color:#fff}
+.bk.free{border-color:var(--proj);color:var(--proj)}
+:root[data-theme="dark"] .bk.need{color:#10131a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bk.need{color:#10131a}}
+.links a,.btn{background:var(--c671);color:#fff}
+.btn.alt{background:transparent;color:var(--ink)}
+:root[data-theme="dark"] .links a,:root[data-theme="dark"] .btn:not(.alt){color:#10131a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .links a,:root:not([data-theme="light"]) .btn:not(.alt){color:#10131a}}
+.btn.alt{border-color:var(--ink)}
+.rdet:first-child,#rdet{border-top:4px solid var(--c671)}
+#sdet{border-top:4px solid var(--plus)}
+.xsec{border-top:4px solid var(--proj)}
+.dsd{border-left:5px solid var(--proj)}
+.nm{background:var(--surface)}
+.xsec>details>summary{color:var(--proj)}
+.cbox{border-top-width:4px}
+footer{border-top-color:var(--c671)}
+.label{color:var(--muted)}
+
+/* ---- interruttore “chiusa” (neon) ---- */
+.neon{display:inline-flex;align-items:center;gap:8px;padding:3px 13px 3px 4px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--muted);font:700 12.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:box-shadow .15s,color .15s,background .15s}
+.neon .knob{position:relative;width:30px;height:18px;border-radius:999px;background:var(--line);flex:none;transition:background .15s}
+.neon .knob::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:transform .15s,background .15s}
+.neon.on{background:#1b0409;border-color:#ff2d44;color:#ff5468;text-shadow:0 0 5px #ff2d44,0 0 12px #ff1730;box-shadow:0 0 5px #ff2d44,0 0 14px rgba(255,45,68,.75),inset 0 0 8px rgba(255,45,68,.4)}
+.neon.on .knob{background:#ff2d44;box-shadow:0 0 8px #ff2d44}
+.neon.on .knob::after{transform:translateX(12px);background:#fff}
+.neon:focus-visible{outline:3px solid var(--c671);outline-offset:3px}
+.neon{padding:4px 12px 4px 14px;gap:10px}
+.neon .bit{font:700 14px var(--f-mono);padding-left:10px;border-left:1.5px solid currentColor;letter-spacing:0}
+.closedbox{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:12px;min-width:0}
+.closedbox .label{margin:0}
+.cbtimes{display:flex;flex-wrap:wrap;gap:12px}
+.cbtimes label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);min-width:0}
+.cbtimes input{width:auto}
+/* ---- colonnina oraria ---- */
+.dwrap{display:flex;gap:10px;align-items:stretch}
+.dcards{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.dcol{flex:none;width:36px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.dtrack{position:relative;flex:1;min-height:180px;width:24px;border-radius:8px;background:color-mix(in srgb,var(--muted) 16%,var(--surface));border:1px solid var(--line);overflow:hidden}
+.dfill{position:absolute;inset-inline:0;border-radius:6px;min-height:4px;background:var(--work);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wstar{display:inline-block;margin-left:7px;font-size:1.5em;line-height:.6;vertical-align:-.12em;font-weight:900;color:#39ff14;text-shadow:0 0 1px #0a5a00,0 0 1px #0a5a00,0 0 7px #39ff14}
+.dfill span{writing-mode:vertical-rl;font-size:11px;font-weight:700;color:var(--workink);white-space:nowrap}
+:root{--work:#6cc79a;--workink:#0b3320}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--work:#4fb37a;--workink:#06210f}}
+:root[data-theme="dark"]{--work:#4fb37a;--workink:#06210f}
+/* ---- colori per luogo ---- */
+.body>section.evshifts:first-child{border-top:0;padding-top:0}
+:root{--pl-plus:#bf5416; --pl-portico:#8c9a00; --pl-terrazza:#7a45c9; --pl-muro:#c2336b; --pl-mostra:#2340c9; --pl-cafe:#0891b2; --pl-giardino:#2f8f4e; --pl-671:#2340c9;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pl-plus:#f4a26b; --pl-portico:#d9e34f; --pl-terrazza:#b794f4; --pl-muro:#f27ab0; --pl-mostra:#94a9ff; --pl-cafe:#3cc8e6; --pl-giardino:#6fd391; --pl-671:#94a9ff;}}
+:root[data-theme="dark"]{--pl-plus:#f4a26b; --pl-portico:#d9e34f; --pl-terrazza:#b794f4; --pl-muro:#f27ab0; --pl-mostra:#94a9ff; --pl-cafe:#3cc8e6; --pl-giardino:#6fd391; --pl-671:#94a9ff;}
+.ev.vx{border-left-width:0}
+.ev.vx::before{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:var(--stripe,var(--proj));z-index:1}
+.ev{position:relative}
+.ev.vx .when{background:var(--tint,var(--proj-bg));padding-left:22px}
+.tag.pl{color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface));border-color:transparent}
+.pdot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.pickrow label:has(.pdot){gap:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 14px}
+.legend .lg{display:inline-flex;align-items:center;gap:6px}
+
+/* ---- icone date/ore, luoghi come tag, caselle di selezione ---- */
+.pickrow label{display:inline-flex;align-items:center;gap:8px}
+:root{--ico-date:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23c9d3fb'/><g fill='none' stroke='%232340c9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='6.5' width='14' height='12' rx='2'/><path d='M5 10.5h14M9 4.5v3M15 4.5v3'/></g></svg>"); --ico-time:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23c9d3fb'/><g fill='none' stroke='%232340c9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='7'/><path d='M12 8v4.2l2.6 1.6'/></g></svg>");}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ico-date:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%2334407a'/><g fill='none' stroke='%23c3cfff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='6.5' width='14' height='12' rx='2'/><path d='M5 10.5h14M9 4.5v3M15 4.5v3'/></g></svg>"); --ico-time:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%2334407a'/><g fill='none' stroke='%23c3cfff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='7'/><path d='M12 8v4.2l2.6 1.6'/></g></svg>");}}
+:root[data-theme="dark"]{--ico-date:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%2334407a'/><g fill='none' stroke='%23c3cfff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='6.5' width='14' height='12' rx='2'/><path d='M5 10.5h14M9 4.5v3M15 4.5v3'/></g></svg>"); --ico-time:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%2334407a'/><g fill='none' stroke='%23c3cfff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='7'/><path d='M12 8v4.2l2.6 1.6'/></g></svg>");}
+input[type=date],input[type=time]{position:relative;padding-right:42px;background-repeat:no-repeat;background-position:right 8px center;background-size:24px 24px}
+input[type=date]{background-image:var(--ico-date)}
+input[type=time]{background-image:var(--ico-time)}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.pickrow label.pl{color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface));border:2px solid transparent;font-weight:600;border-radius:4px}
+.pickrow label.pl:has(input:checked){border-color:var(--c)}
+.pickrow input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid var(--ink);background:#fff;border-radius:4px;margin:0;display:inline-grid;place-content:center;flex:none;cursor:pointer}
+.pickrow input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:2.5px solid #111;border-bottom:2.5px solid #111;transform:rotate(-45deg) translate(1px,-1px)}
+.pickrow input[type=checkbox]:focus-visible{outline:3px solid var(--c671);outline-offset:2px}
+.legend{gap:8px}
+/* ---- accesso e orari di lavoro (database condiviso) ---- */
+#wdet{border-top:4px solid var(--work)}
+#login{border-top:4px solid var(--c671)}
+#login h2{font-family:var(--f-display);font-weight:800;font-size:24px;margin:0;letter-spacing:-.01em}
+#lform input[type=email]{flex:1 1 220px;min-width:0}
+#acct .cbtn{margin-left:6px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">Bergamo · via S. Bernardino 141 · programma aggiornato al <span id="upd">…</span></div>
+    <h1>Eventi <span class="p671">gres art 671</span> e <span class="pplus">gres+</span></h1>
+    <p class="lead">Gres art 671 è il centro per l’arte contemporanea ricavato in una fabbrica ottocentesca. Gres+ è il nuovo spazio per concerti, incontri e performance, inaugurato il 13 e 14 novembre. I turni delle maschere si trovano nel filtro “Calendario progetti”; apri un evento per leggere che cos’è, come si prenota e chi è in turno in quella fascia.</p>
+  </header>
+
+  <section class="roster" id="login" hidden aria-labelledby="lh">
+    <h2 id="lh">Accedi</h2>
+    <p>Nomi, turni e calendario progetti sono visibili solo ai colleghi ammessi. Scrivi la tua email: ti mandiamo un link per entrare. Su questo dispositivo resterai collegato.</p>
+    <form class="row" id="lform" novalidate>
+      <label for="lmail" class="label" style="position:absolute;left:-9999px">La tua email</label>
+      <input id="lmail" type="email" maxlength="120" placeholder="La tua email" autocomplete="email" inputmode="email">
+      <button class="btn" type="submit">Mandami il link</button>
+    </form>
+    <div class="fmsg" id="lmsg" role="status"></div>
+  </section>
+
+  <div class="rgrid" id="rgrid">
+  <details class="roster rdet" id="rdet">
+    <summary class="rhead"><h2 id="rh">Maschere</h2><span class="count" id="rcount"></span></summary>
+    <p>Elenco di tutte le maschere. Aggiungi un nome se manca: poi lo scegli nei turni del giorno.</p>
+    <form class="row" id="rform">
+      <label for="rin" class="label" style="position:absolute;left:-9999px">Nome della maschera</label>
+      <input id="rin" type="text" maxlength="40" placeholder="Nome della maschera" autocomplete="off">
+      <button class="btn" type="submit">Aggiungi</button>
+    </form>
+    <ul class="names" id="rnames" aria-live="polite"></ul>
+  </details>
+
+  <details class="roster rdet" id="sdet">
+    <summary class="rhead"><h2 id="sh">Personale GRES</h2><span class="count" id="scount"></span></summary>
+    <p>Il personale GRES che gestisce gli eventi insieme alle maschere. Aggiungi i nomi: poi li scegli nel calendario progetti.</p>
+    <form class="row" id="sform2">
+      <label for="sin" class="label" style="position:absolute;left:-9999px">Nome del personale GRES</label>
+      <input id="sin" type="text" maxlength="40" placeholder="Nome del personale GRES" autocomplete="off">
+      <button class="btn" type="submit">Aggiungi</button>
+    </form>
+    <ul class="names" id="snames" aria-live="polite"></ul>
+  </details>
+  </div>
+
+  <details class="roster rdet xsec" id="xdet">
+    <summary class="rhead"><h2 id="xh">Calendario progetti</h2><span class="count" id="xcount"></span></summary>
+    <p>Per eventi privati o non ancora pubblicati. Scegli uno o più luoghi e, se serve, la ripetizione (ogni giorno o ogni settimana fino a una data). Li trovi solo nel filtro “Calendario progetti”, con luoghi, personale GRES e maschere.</p>
+      <form class="xform" id="xform" novalidate>
+        <label class="grow full" for="x-title">Nome evento<input id="x-title" type="text" maxlength="80" autocomplete="off"></label>
+        <label for="x-date">Data<input id="x-date" type="date"></label>
+        <label for="x-from">Dalle<input id="x-from" type="time" value="18:00"></label>
+        <label for="x-to">Alle<input id="x-to" type="time" value="23:00"></label>
+        <fieldset class="picks"><legend class="label">Luoghi (puoi sceglierne più di uno)</legend><div class="pickrow" id="x-placebox"></div></fieldset>
+        <label for="x-rep">Ripetizione<select id="x-rep"><option value="none">Non si ripete</option><option value="daily">Ogni giorno</option><option value="weekly">Ogni settimana</option></select></label>
+        <label id="x-until-wrap" for="x-until" hidden>Fino al<input id="x-until" type="date"></label>
+        <fieldset class="picks"><legend class="label">Personale GRES presente</legend><div class="pickrow" id="x-staff"></div></fieldset>
+        <label class="grow full" for="x-note">Nota (facoltativa)<textarea id="x-note" rows="2" maxlength="500" autocomplete="off"></textarea></label>
+        <div class="xact">
+          <button class="btn" id="x-submit" type="submit">Aggiungi evento</button>
+          <button class="btn alt" id="x-cancel" type="button" hidden>Annulla modifica</button>
+        </div>
+        <div class="fmsg" id="x-msg" role="status"></div>
+      </form>
+  </details>
+
+  <details class="roster rdet" id="wdet">
+    <summary class="rhead"><h2 id="wh">Orari di lavoro</h2><span class="count" id="wcount"></span></summary>
+    <p>Orari di lavoro per giorno: compaiono nella colonnina oraria del Calendario progetti e mettono l’asterisco verde accanto agli eventi che cadono in quell’orario. Per cambiare un giorno, inseriscilo di nuovo con il nuovo orario.</p>
+    <form class="xform" id="wform" novalidate style="margin-top:0">
+      <label for="w-date">Giorno<input id="w-date" type="date"></label>
+      <label for="w-from">Dalle<input id="w-from" type="time" value="09:30"></label>
+      <label for="w-to">Alle<input id="w-to" type="time" value="15:30"></label>
+      <div class="xact" style="flex:0 0 auto"><button class="btn" type="submit">Salva orario</button></div>
+      <div class="fmsg" id="w-msg" role="status"></div>
+    </form>
+    <ul class="names" id="wnames" aria-live="polite"></ul>
+  </details>
+
+  <div class="bar">
+    <div class="chips" role="group" aria-label="Filtra per sede">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Tutti</button>
+      <button class="chip" type="button" data-f="671" aria-pressed="false">gres art 671</button>
+      <button class="chip" type="button" data-f="plus" aria-pressed="false">gres+</button>
+      <button class="chip" type="button" data-f="cal" aria-pressed="false">Calendario progetti</button>
+    </div>
+    <div class="cnt">
+      <div class="count" id="count"></div>
+      <div class="dpick">
+        <button class="calbtn" id="calbtn" type="button" aria-haspopup="dialog" aria-expanded="false" title="Scegli un giorno">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+          <span id="dlabel">Scegli un giorno</span>
+        </button>
+        <button class="dclr" id="dclr" type="button" hidden aria-label="Mostra tutti i giorni">×</button>
+        <div class="calpop" id="calpop" role="dialog" aria-label="Scegli un giorno" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <main id="list" class="wrap" style="gap:32px"></main>
+
+  <section class="contacts" aria-labelledby="ch">
+    <h2 id="ch">Contatti</h2>
+    <div class="cgrid">
+      <div class="cbox c671"><h3>gres art 671</h3>
+        <div class="cgroup"><p class="label">Telefono</p><ul class="clist">
+          <li><span class="clab">Telefono e WhatsApp</span><code>+39 352 2832734</code><button class="btn alt cbtn" type="button" onclick="copy(this.previousElementSibling.textContent,this)">Copia</button></li>
+        </ul></div>
+        <div class="cgroup"><p class="label">Mail</p><ul class="clist">
+          <li><span class="clab">Informazioni</span><code>info@gresart671.org</code><button class="btn alt cbtn" type="button" onclick="copy(this.previousElementSibling.textContent,this)">Copia</button></li>
+          <li><span class="clab">Prenotazioni (es. Dance Well)</span><code>desk@gresart671.org</code><button class="btn alt cbtn" type="button" onclick="copy(this.previousElementSibling.textContent,this)">Copia</button></li>
+        </ul></div>
+      </div>
+      <div class="cbox ccafe"><h3>gres cafè</h3>
+        <div class="cgroup"><p class="label">Telefono</p><ul class="clist">
+          <li><span class="clab">Informazioni e prenotazioni</span><code>+39 324 0119876</code><button class="btn alt cbtn" type="button" onclick="copy(this.previousElementSibling.textContent,this)">Copia</button></li>
+        </ul></div>
+        <div class="cgroup"><p class="label">Mail</p><ul class="clist">
+          <li><span class="clab">Informazioni</span><code>grescafe@lovebanqueting.it</code><button class="btn alt cbtn" type="button" onclick="copy(this.previousElementSibling.textContent,this)">Copia</button></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Fonti: programma e pagine evento di <a href="https://gresart671.org/calendario/" target="_blank" rel="noopener">gresart671.org</a>, biglietteria <a href="https://ticket.gresart671.org/" target="_blank" rel="noopener">ticket.gresart671.org</a>, articoli di Bergamonews ed Eco di Bergamo. Turni delle maschere dal file “11_2026 Turni maschere” (solo righe gres art 671 e gres+, da oggi).</div>
+    <div>Dove la sede dell’evento è “da confermare”, le fonti non dicono se è nello spazio espositivo o in gres+. Le maschere in turno dentro un evento sono quelle il cui turno si sovrappone all’orario previsto dell’evento: gli orari di fine sono stimati, quindi sui bordi possono variare. Prima di andare controlla sempre il sito ufficiale.</div>
+    <div class="status" id="store"></div>
+    <div class="status" id="acct" hidden>Collegato come <b id="amail"></b><button class="btn alt cbtn" id="logout" type="button">Esci</button></div>
+  </footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+/* Programma degli eventi del sito: arriva da events.json (aggiornato ogni giorno), letto all’avvio. */ let EVENTS = [], GROUPS = [];
+/* i giorni passati non vengono più mostrati */
+/* tema: chiaro dalle 8:00 alle 17:00, scuro dalle 17:00 alle 8:00 (ora di Roma) */
+function applyTheme(){
+  try{
+    const hr=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hourCycle:"h23",timeZone:"Europe/Rome"}).format(new Date()));
+    const t=(hr>=8&&hr<17)?"light":"dark";
+    if(document.documentElement.getAttribute("data-theme")!==t) document.documentElement.setAttribute("data-theme",t);
+  }catch(e){}
+}
+applyTheme(); setInterval(applyTheme,60000);
+const TODAY=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});
+
+/* Nomi, turni e orari di lavoro non sono più scritti qui: stanno nel database condiviso (Firebase), letti dopo l’accesso. */
+
+const PLACES=[["plus","gres+"],["portico","portico"],["terrazza","terrazza"],["muro","muro"],["mostra","mostra"],["cafe","gres cafè"],["giardino","giardino"]];
+const PLACE_LABEL=Object.fromEntries(PLACES); PLACE_LABEL["671"]="gres art 671";
+
+const state = {day:"", roster:[], staff:[], extra:[], venues:{}, work:{}, editing:null, editShift:null, draft:null, days:{}, filter:"all", open:new Set(), db:null, queue:{}};
+const LS_KEY = "gres-maschere-v3";
+/* le schede evento aperte si richiudono da sole quando escono dallo schermo */
+const evIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es=>{ es.forEach(en=>{ if(!en.isIntersecting && en.target.open) en.target.open=false; }); }) : null;
+const $ = (s,r=document)=>r.querySelector(s);
+let occCache=null;
+function setExtra(list){ state.extra=list; occCache=null; }
+
+function h(tag, attrs, ...kids){
+  const e=document.createElement(tag);
+  for(const k in (attrs||{})){
+    const v=attrs[k];
+    if(k==="class") e.className=v;
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2),v);
+    else if(v!==false && v!=null) e.setAttribute(k,v===true?"":v);
+  }
+  for(const c of kids.flat()) if(c!=null) e.append(c.nodeType?c:document.createTextNode(c));
+  return e;
+}
+const mins = t=>{const [a,b]=t.split(":").map(Number);return a*60+b};
+function span(s){ const a=mins(s.from); let b=mins(s.to); if(b<=a) b+=1440; return [a,b]; }
+function overlap(x,y){ return x[0]<y[1] && y[0]<x[1]; }
+const venueLabel=v=>v==="plus"?"gres+":"gres art 671";
+
+/* ---------- sede degli eventi del sito ---------- */
+const evVenue=ev=>state.venues[ev.id]||ev.venue;
+function venueTag(v){
+  return v==="671"?h("span",{class:"tag t671"},"gres art 671"):h("span",{class:"tag tplus"},"gres+");
+}
+function eventVenueTags(ev){
+  if(ev.venue!=="?") return [venueTag(ev.venue)];
+  const v=evVenue(ev);
+  const t=(v==="671"||v==="plus")?venueTag(v):h("span",{class:"tag tq"},"sede da confermare");
+  t.classList.add("editable"); t.tabIndex=0; t.title="Doppio clic per indicare la sede";
+  t.addEventListener("click",e=>e.preventDefault());
+  const open=e=>{
+    e.preventDefault(); e.stopPropagation();
+    const sel=h("select",{class:"vsel","aria-label":"Sede dell’evento"},
+      h("option",{value:"?"},"da confermare"),h("option",{value:"671"},"gres art 671"),h("option",{value:"plus"},"gres+"));
+    sel.value=v;
+    t.replaceWith(sel); sel.focus();
+    sel.addEventListener("click",ev2=>ev2.stopPropagation());
+    sel.addEventListener("change",()=>setVenue(ev.id,sel.value));
+    sel.addEventListener("blur",()=>{ if(sel.isConnected) sel.replaceWith(t); });
+    sel.addEventListener("keydown",k=>{ if(k.key==="Escape"&&sel.isConnected) sel.replaceWith(t); });
+  };
+  t.addEventListener("dblclick",open);
+  t.addEventListener("keydown",k=>{ if(k.key==="Enter"||k.key===" ") open(k); });
+  return [t];
+}
+function setVenue(id,val){
+  const next={...state.venues};
+  if(val==="?") delete next[id]; else next[id]=val;
+  state.venues=next; saveVenues(); render();
+}
+function visibleEv(ev){ const v=evVenue(ev); return state.filter==="all" || v===state.filter || v==="?"; }
+function evOf(date,id){ return state.extra.find(x=>x.id===id&&datesOf(x).includes(date)); }
+function isAssigned(date,s){ return !!s.evId && !!evOf(date,s.evId); }
+function freeShifts(date){ return dayShifts(date).filter(s=>!isAssigned(date,s)); }
+function shiftsOf(date,id){ return (state.days[date]||[]).filter(s=>s.evId===id); }
+function dayShifts(date){ const l=state.days[date]||[]; return (state.filter==="all"||state.filter==="cal")?l:l.filter(s=>s.venue===state.filter); }
+
+function copy(text, btn){
+  const done=()=>{const t=btn.textContent;btn.textContent="Copiato";setTimeout(()=>btn.textContent=t,1500)};
+  const sel=()=>{ const c=btn.parentNode.querySelector("code"); const r=document.createRange(); r.selectNodeContents(c); const s=getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try{ navigator.clipboard.writeText(text).then(done,sel); }catch(e){ sel(); }
+}
+
+/* ---------- scheda evento ---------- */
+function card(ev){
+  const d=h("details",{class:"ev v"+({"671":"671","plus":"plus"}[evVenue(ev)]||"q"),id:"ev-"+ev.id});
+  if(state.open.has(ev.id)) d.open=true;
+  d.addEventListener("toggle",()=>{ d.open?state.open.add(ev.id):state.open.delete(ev.id); });
+
+  const summary=h("summary",null,
+    h("div",{class:"when"},
+      h("div",{class:"times"},ev.times.map(t=>h("span",{class:"time"},t))),
+      ev.wsub?h("span",{class:"wsub"},ev.wsub):null),
+    h("div",{class:"sinfo"},
+      h("div",{class:"tags"},eventVenueTags(ev),h("span",{class:"tag kind"},ev.kind)),
+      h("h3",null,ev.title),
+      h("div",{class:"meta"},
+        h("span",{class:"bk "+(ev.bk.need?"need":"free")},ev.bk.t),
+        h("span",{class:"mc","data-mc":ev.id}))),
+    h("div",{class:"chev","aria-hidden":"true"}));
+
+  const book=h("section",{class:"book"},h("p",{class:"label"},"Come prenotare"),h("p",null,ev.book.text));
+  if(ev.book.email){
+    book.append(h("div",{class:"mail"},h("code",null,ev.book.email),
+      h("button",{class:"btn alt",type:"button",onclick:e=>copy(ev.book.email,e.currentTarget)},"Copia indirizzo")));
+    if(ev.book.after) book.append(h("p",{style:"margin-top:6px"},ev.book.after));
+  }
+  if(ev.book.links) book.append(h("div",{class:"links"},ev.book.links.map(l=>h("a",{href:l.u,target:"_blank",rel:"noopener"},l.l))));
+
+  const parts=[
+    ev.venue==="?"?h("p",{class:"xhint"},"Sede non indicata dalle fonti. Fai doppio clic sull’etichetta della sede, in alto, per sceglierla."):null,
+    h("p",{class:"sub"},ev.sub),
+    h("section",{class:"desc"},h("p",{class:"label"},"Che cos’è"),ev.desc.map(p=>h("p",null,p))),
+    book];
+  if(ev.g!=="rec") parts.push(h("section",{class:"evshifts"},h("p",{class:"label"},"Maschere in turno"),h("ul",{class:"shiftlist","data-evshifts":ev.id})));
+  d.append(summary,h("div",{class:"body"},parts));
+  return d;
+}
+
+/* ---------- blocco “Maschere presenti” del giorno (a scomparsa) ---------- */
+function dayBlock(date){
+  const f=(n)=>n+"-"+date, key="d-"+date;
+  const form=h("form",{class:"sform",onsubmit:e=>{e.preventDefault();addShift(date,e.currentTarget)}},
+    h("fieldset",{class:"picks"},h("legend",{class:"label"},"Maschere del turno"),h("div",{class:"pickrow","data-picks":date})),
+    h("label",{for:f("v")},"Sede",h("select",{id:f("v"),name:"venue"},h("option",{value:"plus"},"gres+"),h("option",{value:"671"},"gres art 671"))),
+    h("label",{for:f("f")},"Dalle",h("input",{id:f("f"),name:"from",type:"time",required:true,value:"09:00"})),
+    h("label",{for:f("t")},"Alle",h("input",{id:f("t"),name:"to",type:"time",required:true,value:"18:00"})),
+    h("label",{class:"grow",for:f("s")},"Sostituto",h("select",{id:f("s"),name:"sub","data-sub":date})),
+    h("label",{class:"grow",for:f("n")},"Nota (facoltativa)",h("input",{id:f("n"),name:"note",type:"text",maxlength:"60"})),
+    h("button",{class:"btn",type:"submit"},"Aggiungi turno"),
+    h("div",{class:"fmsg","data-msg":date,role:"status"}));
+  const d=h("details",{class:"dsd","data-day":date},
+    h("summary",null,"Maschere presenti"),
+    h("div",{class:"dsbody"},
+      h("ul",{class:"shiftlist"}),
+      h("details",{class:"addshift"},h("summary",null,"Aggiungi un turno"),form)));
+  if(state.open.has(key)) d.open=true;
+  d.addEventListener("toggle",e=>{ if(e.target!==d) return; d.open?state.open.add(key):state.open.delete(key); });
+  return d;
+}
+
+function render(){
+  const list=$("#list"); list.replaceChildren();
+  const cal=state.filter==="cal";
+  let n=0;
+  for(const g of allGroups()){
+    if(g.g==="rec"){ if(cal||state.day) continue; }
+    else if(g.g<TODAY||(state.day&&g.g!==state.day)) continue;
+    const evs=cal?[]:EVENTS.filter(e=>e.g===g.g&&visibleEv(e));
+    const xs=cal&&g.g!=="rec"?extraFor(g.g):[];
+    const hasShifts=cal&&g.g!=="rec"&&freeShifts(g.g).length>0;
+    if(!evs.length && !hasShifts && !xs.length) continue;
+    n+=evs.length+xs.length;
+    list.append(h("section",{class:"day"},
+      h("div",{class:"day-h"},h("h2",null,friendly(g.g,g.title)),g.note&&!cal?h("span",null,g.note):null),
+      hasShifts?dayBlock(g.g):null,
+      evs.map(card),
+      xs.length?h("div",{class:"dwrap"},dayTrack(g.g),h("div",{class:"dcards"},xs.map(x=>xcard(x,g.g)))):null));
+  }
+  if(cal&&list.children.length) list.prepend(h("div",{class:"legend","aria-label":"Colori dei luoghi"},
+    PLACES.map(([id,l])=>h("span",{class:"tag pl",style:"--c:var(--pl-"+id+")"},l))));
+  if(!list.children.length&&cal) list.append(h("p",{class:"empty"},"Nessun evento o turno nel calendario progetti. Aggiungi un evento dalla sezione qui sopra."));
+  if(!n&&state.day&&!cal) list.append(h("p",{class:"empty"},"Nessun evento il "+dayTitle(state.day).toLowerCase()+"."));
+  $("#count").textContent=n+(n===1?" evento":" eventi");
+  $("#dlabel").textContent=state.day?friendly(state.day,dayTitle(state.day)):"Scegli un giorno";
+  $("#dclr").hidden=!state.day;
+  if(evIO){ evIO.disconnect(); list.querySelectorAll("details.ev").forEach(d=>evIO.observe(d)); }
+  renderAll();
+}
+
+/* ---------- elenco maschere ---------- */
+function usage(name){ let c=0; for(const d in state.days) c+=(state.days[d]||[]).filter(s=>s.names.includes(name)).length; c+=state.extra.filter(x=>(x.names||[]).includes(name)).length; return c; }
+function renderRoster(){
+  const ul=$("#rnames"); ul.replaceChildren();
+  $("#rcount").textContent=state.roster.length?state.roster.length+(state.roster.length===1?" maschera":" maschere"):"";
+  if(!state.roster.length){ ul.append(h("li",{class:"empty",style:"background:none;border:0;padding:0"},"Nessun nome inserito.")); return; }
+  state.roster.forEach(n=>{
+    const u=usage(n);
+    ul.append(h("li",null,n,h("small",null,u?(u===1?"1 turno":u+" turni"):"nessun turno"),
+      h("button",{type:"button","aria-label":"Rimuovi "+n,disabled:u>0,title:u>0?"Rimuovi prima i suoi turni":"Rimuovi dall’elenco",onclick:()=>removeRoster(n)},"×")));
+  });
+}
+function addRoster(){
+  const input=$("#rin"); const v=input.value.replace(/\s+/g," ").trim(); if(!v) return;
+  if(!state.roster.some(x=>x.toLowerCase()===v.toLowerCase())){ state.roster=[...state.roster,v]; saveRoster(); renderAll(); }
+  input.value=""; input.focus();
+}
+function removeRoster(n){ if(usage(n)) return; state.roster=state.roster.filter(x=>x!==n); saveRoster(); renderAll(); }
+
+/* ---------- turni ---------- */
+function doubles(date,s){
+  if(s.tbd) return [];
+  const a=span(s), out=[];
+  (state.days[date]||[]).forEach(o=>{
+    if(o.id===s.id||o.tbd) return;
+    const sh=o.names.filter(n=>s.names.includes(n));
+    if(sh.length && overlap(a,span(o))) out.push(...sh);
+  });
+  return [...new Set(out)];
+}
+const PEN='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function shiftLi(date,s){
+  if(state.editShift===date+"|"+s.id) return shiftEditLi(date,s);
+  const dbl=doubles(date,s);
+  const pen=h("button",{type:"button",class:"pen","aria-label":"Modifica il turno",title:"Modifica il turno",onclick:()=>startShiftEdit(date,s)});
+  pen.innerHTML=PEN;
+  const li=h("li",{class:"sv-"+(s.venue==="plus"?"plus":"671"),draggable:"true"},
+    h("span",{class:"tag "+(s.venue==="plus"?"tplus":"t671")},venueLabel(s.venue)),
+    h("span",{class:"st"},s.tbd?"orario da definire":s.from+"–"+s.to),
+    s.names.length?h("span",{class:"nms"},s.names.map(n=>h("span",{class:"nm"},n))):h("span",{class:"sx"},"nessun nome indicato"),
+    s.sub?h("span",{class:"sx"},"Sostituto: "+s.sub):null,
+    s.note?h("span",{class:"sx"},s.note):null,
+    dbl.length?h("span",{class:"warn"},"Doppio turno sovrapposto: "+dbl.join(", ")):null,
+    moveSelect(date,s),
+    pen,
+    h("button",{type:"button","aria-label":"Rimuovi il turno",onclick:()=>removeShift(date,s.id)},"×"));
+  li.addEventListener("dragstart",e=>{ try{ e.dataTransfer.setData("text/plain",date+"|"+s.id); e.dataTransfer.effectAllowed="move"; }catch(x){} li.classList.add("dragging"); });
+  li.addEventListener("dragend",()=>li.classList.remove("dragging"));
+  return li;
+}
+function moveSelect(date,s){
+  const xs=extraFor(date); if(!xs.length) return null;
+  const cur=isAssigned(date,s);
+  const sel=h("select",{class:"mv","aria-label":"Assegna il turno a un evento"},
+    h("option",{value:"__"},cur?"Sposta in un altro evento…":"Assegna a un evento…"),
+    xs.map(x=>h("option",{value:x.id},x.from+"–"+x.to+" · "+x.title)),
+    cur?h("option",{value:""},"Torna al giorno intero"):null);
+  sel.addEventListener("change",()=>{ if(sel.value!=="__") assignShift(date,s.id,sel.value); });
+  return sel;
+}
+function assignShift(date,id,evId){
+  state.days[date]=(state.days[date]||[]).map(x=>{ if(x.id!==id) return x; const n={...x}; if(evId) n.evId=evId; else delete n.evId; return n; });
+  if(evId) state.open.add("x-"+evId+"-"+date);
+  saveDay(date); render();
+}
+function renderXShifts(){
+  document.querySelectorAll("[data-xs]").forEach(ul=>{
+    const key=ul.dataset.xs, [id,date]=key.split("|"), items=shiftsOf(date,id).filter(s=>dayShifts(date).includes(s));
+    ul.replaceChildren(); items.forEach(s=>ul.append(shiftLi(date,s)));
+    const sec=ul.closest("[data-xsec]"); if(sec) sec.hidden=!items.length;
+    const mc=document.querySelector('[data-xmc="'+key+'"]');
+    if(mc){ const names=new Set(); items.forEach(s=>s.names.forEach(n=>names.add(n))); mc.textContent=names.size+(names.size===1?" maschera":" maschere"); mc.hidden=!names.size; }
+  });
+}
+function startShiftEdit(date,s){
+  state.editShift=date+"|"+s.id;
+  state.draft={venue:s.venue,from:s.from||"",to:s.to||"",names:[...s.names],sub:s.sub||"",note:s.note||""};
+  renderAll();
+}
+function cancelShiftEdit(){ state.editShift=null; state.draft=null; renderAll(); }
+function shiftEditLi(date,s){
+  const d=state.draft, uid="se-"+s.id;
+  const roster=[...state.roster,...d.names.filter(n=>!state.roster.includes(n))];
+  const picks=h("div",{class:"pickrow"},roster.map(n=>{
+    const i=h("input",{type:"checkbox",value:n}); i.checked=d.names.includes(n);
+    i.addEventListener("change",()=>{ d.names=i.checked?[...d.names,n]:d.names.filter(x=>x!==n); });
+    return h("label",null,i,n);
+  }));
+  const vsel=h("select",{id:uid+"v"},h("option",{value:"plus"},"gres+"),h("option",{value:"671"},"gres art 671"));
+  vsel.value=d.venue; vsel.addEventListener("change",()=>{ d.venue=vsel.value; });
+  const fin=h("input",{id:uid+"f",type:"time",value:d.from}); fin.addEventListener("input",()=>{ d.from=fin.value; });
+  const tin=h("input",{id:uid+"t",type:"time",value:d.to}); tin.addEventListener("input",()=>{ d.to=tin.value; });
+  const subs=[...new Set([...roster,...(d.sub?[d.sub]:[])])];
+  const ssel=h("select",{id:uid+"s"},h("option",{value:""},"Nessuno"),subs.map(n=>h("option",{value:n},n)));
+  ssel.value=d.sub; ssel.addEventListener("change",()=>{ d.sub=ssel.value; });
+  const nin=h("input",{id:uid+"n",type:"text",maxlength:"60",value:d.note}); nin.addEventListener("input",()=>{ d.note=nin.value; });
+  const msg=h("div",{class:"fmsg",role:"status"});
+  const form=h("form",{class:"sform",onsubmit:e=>{e.preventDefault();saveShiftEdit(date,s.id,msg)}},
+    h("label",{for:uid+"v"},"Sede",vsel),
+    h("label",{for:uid+"f"},"Dalle",fin),
+    h("label",{for:uid+"t"},"Alle",tin),
+    h("fieldset",{class:"picks"},h("legend",{class:"label"},"Maschere presenti (aggiungi o togli)"),picks),
+    h("label",{class:"grow",for:uid+"s"},"Sostituto",ssel),
+    h("label",{class:"grow",for:uid+"n"},"Nota",nin),
+    h("div",{class:"xact"},h("button",{class:"btn",type:"submit"},"Salva"),h("button",{class:"btn alt",type:"button",onclick:cancelShiftEdit},"Annulla")),
+    msg);
+  return h("li",{class:"edit"},form);
+}
+function saveShiftEdit(date,id,msg){
+  const d=state.draft; if(!d) return;
+  const cur=(state.days[date]||[]).find(x=>x.id===id);
+  if(!cur){ cancelShiftEdit(); return; }
+  const hasT=!!(d.from&&d.to);
+  if(!hasT&&(d.from||d.to)){ msg.textContent="Inserisci sia l’inizio sia la fine."; return; }
+  if(!hasT&&!cur.tbd){ msg.textContent="Inserisci l’orario di inizio e di fine."; return; }
+  if(hasT&&d.from===d.to){ msg.textContent="Controlla gli orari: inizio e fine devono essere diversi."; return; }
+  const next={...cur,venue:d.venue,names:[...d.names]};
+  if(hasT){ next.from=d.from; next.to=d.to; delete next.tbd; }
+  if(d.sub) next.sub=d.sub; else delete next.sub;
+  const note=d.note.trim(); if(note) next.note=note; else delete next.note;
+  state.days[date]=(state.days[date]||[]).map(x=>x.id===id?next:x);
+  state.editShift=null; state.draft=null;
+  saveDay(date); render();
+}
+function renderDay(date){
+  const box=document.querySelector('[data-day="'+date+'"]'); if(!box) return;
+  const ul=$("ul",box); ul.replaceChildren();
+  const items=freeShifts(date);
+  if(!items.length) ul.append(h("li",{class:"empty",style:"background:none;border:0;padding:0"},"Nessun turno inserito."));
+  items.forEach(s=>ul.append(shiftLi(date,s)));
+  const picks=$('[data-picks="'+date+'"]',box);
+  const checked=new Set([...picks.querySelectorAll("input:checked")].map(i=>i.value));
+  picks.replaceChildren();
+  if(!state.roster.length) picks.append(h("span",{class:"empty"},"Aggiungi prima i nomi nell’elenco in alto."));
+  state.roster.forEach(n=>{
+    const i=h("input",{type:"checkbox",name:"pick",value:n}); if(checked.has(n)) i.checked=true;
+    picks.append(h("label",null,i,n));
+  });
+  const sub=$('[data-sub="'+date+'"]',box); const cur=sub.value;
+  sub.replaceChildren(h("option",{value:""},"Nessuno"));
+  state.roster.forEach(n=>sub.append(h("option",{value:n},n)));
+  if(state.roster.includes(cur)) sub.value=cur;
+}
+function renderEvent(ev){
+  const mc=document.querySelector('[data-mc="'+ev.id+'"]'); if(!mc) return;
+  if(ev.g==="rec"){ mc.textContent=""; return; }
+  const a=span({from:ev.slot[0],to:ev.slot[1]});
+  const items=(state.days[ev.g]||[]).filter(s=>!s.tbd && !isAssigned(ev.g,s) && overlap(a,span(s)));
+  const names=new Set(); items.forEach(s=>s.names.forEach(n=>names.add(n)));
+  mc.textContent=names.size?names.size+(names.size===1?" maschera":" maschere"):"";
+  const ul=document.querySelector('[data-evshifts="'+ev.id+'"]'); if(!ul) return;
+  ul.replaceChildren();
+  if(!items.length) ul.append(h("li",{class:"empty",style:"background:none;border:0;padding:0"},"Nessun turno nel file in questa fascia."));
+  items.forEach(s=>ul.append(h("li",null,
+    h("span",{class:"tag "+(s.venue==="plus"?"tplus":"t671")},venueLabel(s.venue)),
+    h("span",{class:"st"},s.from+"–"+s.to),
+    h("span",{class:"nms"},s.names.map(n=>h("span",{class:"nm"},n))),
+    s.sub?h("span",{class:"sx"},"Sostituto: "+s.sub):null,
+    s.note?h("span",{class:"sx"},s.note):null)));
+}
+function renderAll(){
+  renderRoster(); renderStaff(); renderXform(); renderWork();
+  allGroups().forEach(g=>{ if(g.g!=="rec") renderDay(g.g); });
+  EVENTS.forEach(renderEvent);
+  renderXShifts();
+  const xn=state.extra.filter(x=>datesOf(x).some(d=>d>=TODAY)).length;
+  $("#xcount").textContent=xn?xn+(xn===1?" evento in programma":" eventi in programma"):"";
+}
+
+function addShift(date,form){
+  const msg=$('[data-msg="'+date+'"]'); msg.textContent="";
+  const names=[...form.querySelectorAll("input[name=pick]:checked")].map(i=>i.value);
+  const f=form.elements.from.value, t=form.elements.to.value;
+  if(!names.length){ msg.textContent="Scegli almeno una maschera."; return; }
+  if(!f||!t||f===t){ msg.textContent="Controlla gli orari: inizio e fine devono essere diversi."; return; }
+  const s={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),venue:form.elements.venue.value,from:f,to:t,names};
+  if(form.elements.sub.value) s.sub=form.elements.sub.value;
+  const note=form.elements.note.value.trim(); if(note) s.note=note;
+  state.days[date]=[...(state.days[date]||[]),s];
+  form.querySelectorAll("input[name=pick]").forEach(i=>i.checked=false);
+  form.elements.note.value=""; form.elements.sub.value="";
+  saveDay(date); renderAll();
+}
+function removeShift(date,id){
+  state.days[date]=(state.days[date]||[]).filter(s=>s.id!==id);
+  if(state.editShift===date+"|"+id){ state.editShift=null; state.draft=null; }
+  saveDay(date); renderAll();
+}
+
+/* ---------- calendario progetti: date, ripetizioni, giorni ---------- */
+function addDays(d,n){ const t=new Date(d+"T12:00:00Z"); t.setUTCDate(t.getUTCDate()+n); return t.toISOString().slice(0,10); }
+function datesOf(x){
+  const step=x.repeat==="daily"?1:x.repeat==="weekly"?7:0;
+  if(!step) return [x.date];
+  const end=x.until||x.date, out=[];
+  for(let d=x.date,i=0; d<=end && i<400; d=addDays(d,step),i++) out.push(d);
+  return out;
+}
+/* un evento di oggi la cui ora di fine è passata non si mostra più (ora di Roma) */
+function nowMin(){
+  try{ const [a,b]=new Intl.DateTimeFormat("en-GB",{hour:"numeric",minute:"numeric",hourCycle:"h23",timeZone:"Europe/Rome"}).format(new Date()).split(":").map(Number); return a*60+b; }
+  catch(e){ const d=new Date(); return d.getHours()*60+d.getMinutes(); }
+}
+function ended(x,date){ return date===TODAY && mins(x.to)>mins(x.from) && mins(x.to)<=nowMin(); }
+let occSig=null;
+setInterval(()=>{
+  occCache=null;
+  const sg=occ().map(o=>o.x.id+o.date).join(",");
+  if(occSig!==null&&sg!==occSig) render();
+  occSig=sg;
+},60000);
+function occ(){
+  if(occCache) return occCache;
+  const out=[];
+  state.extra.forEach(x=>datesOf(x).forEach(d=>{ if(d>=TODAY&&!ended(x,d)) out.push({x,date:d}); }));
+  return occCache=out;
+}
+function normX(x){
+  const o={...x};
+  if(!Array.isArray(o.places)){
+    const a=(o.areas||[]).map(v=>v==="gres cafè"?"cafe":v);
+    o.places=o.venue==="plus"?["plus"]:(a.length?a:(o.venue==="671"?["671"]:[]));
+  }
+  o.repeat=o.repeat||"none";
+  return o;
+}
+function friendly(d,fallback){
+  if(d===TODAY) return "Oggi";
+  if(d===addDays(TODAY,1)) return "Domani";
+  return fallback;
+}
+function dayTitle(d){
+  const opt={weekday:"long",day:"numeric",month:"long"};
+  if(d.slice(0,4)!==TODAY.slice(0,4)) opt.year="numeric";
+  const t=new Date(d+"T12:00:00").toLocaleDateString("it-IT",opt);
+  return t.charAt(0).toUpperCase()+t.slice(1);
+}
+function fmtLong(d){ return new Date(d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}); }
+function repeatText(x){
+  if(!x.repeat||x.repeat==="none") return "";
+  const until=fmtLong(x.until||x.date);
+  if(x.repeat==="daily") return "Ogni giorno fino al "+until;
+  return "Ogni "+new Date(x.date+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long"})+" fino al "+until;
+}
+function allGroups(){
+  const known=new Set(GROUPS.map(g=>g.g));
+  /* giorni con eventi del calendario progetti o con turni, anche se il sito non ha eventi quel giorno */
+  const extra=[...new Set([...occ().map(o=>o.date),...Object.keys(state.days).filter(d=>d>=TODAY)])].filter(d=>!known.has(d)).map(d=>({g:d,title:dayTitle(d),note:""}));
+  const rec=GROUPS.filter(g=>g.g==="rec");
+  const days=GROUPS.filter(g=>g.g!=="rec").concat(extra).sort((a,b)=>a.g<b.g?-1:a.g>b.g?1:0);
+  return rec.concat(days);
+}
+function extraFor(date){
+  return occ().filter(o=>o.date===date).map(o=>o.x).sort((a,b)=>mins(a.from)-mins(b.from));
+}
+
+/* ---------- personale GRES ---------- */
+function staffUsage(n){ return state.extra.filter(x=>(x.staff||[]).includes(n)).length; }
+function renderStaff(){
+  const ul=$("#snames"); ul.replaceChildren();
+  $("#scount").textContent=state.staff.length?state.staff.length+(state.staff.length===1?" persona":" persone"):"";
+  if(!state.staff.length){ ul.append(h("li",{class:"empty",style:"background:none;border:0;padding:0"},"Nessun nome inserito.")); return; }
+  state.staff.forEach(n=>{
+    const u=staffUsage(n);
+    ul.append(h("li",null,n,h("small",null,u?(u===1?"1 evento":u+" eventi"):"nessun evento"),
+      h("button",{type:"button","aria-label":"Rimuovi "+n,disabled:u>0,title:u>0?"Rimuovi prima i suoi eventi":"Rimuovi dall’elenco",onclick:()=>removeStaff(n)},"×")));
+  });
+}
+function addStaff(){
+  const input=$("#sin"); const v=input.value.replace(/\s+/g," ").trim(); if(!v) return;
+  if(!state.staff.some(x=>x.toLowerCase()===v.toLowerCase())){ state.staff=[...state.staff,v]; saveStaff(); renderAll(); }
+  input.value=""; input.focus();
+}
+function removeStaff(n){ if(staffUsage(n)) return; state.staff=state.staff.filter(x=>x!==n); saveStaff(); renderAll(); }
+
+/* ---------- calendario progetti: schede e modulo ---------- */
+function xDoubles(x,date){
+  const a=span(x), out=[];
+  extraFor(date).forEach(o=>{
+    if(o.id===x.id||!overlap(a,span(o))) return;
+    (x.staff||[]).filter(n=>(o.staff||[]).includes(n)).forEach(n=>out.push(n));
+    (x.names||[]).filter(n=>(o.names||[]).includes(n)).forEach(n=>out.push(n));
+  });
+  return [...new Set(out)];
+}
+function placeStripe(places){
+  const cs=places.length?places.map(p=>"var(--pl-"+p+")"):["var(--muted)"], n=cs.length;
+  const seg=f=>"linear-gradient(to bottom,"+cs.map((c,i)=>f(c)+" "+(i*100/n)+"% "+((i+1)*100/n)+"%").join(",")+")";
+  return {bar:seg(c=>c), tint:seg(c=>"color-mix(in srgb,"+c+" 15%,var(--surface))")};
+}
+/* interruttore “chiusa”: compare solo per gli eventi in terrazza, vale per quel giorno */
+function terraceSwitch(x,date){
+  const on=(x.closed||[]).includes(date);
+  const b=h("button",{type:"button",class:"neon"+(on?" on":""),role:"switch","aria-checked":on?"true":"false",title:on?"Terrazza chiusa: tocca per riaprirla":"Segna la terrazza come chiusa"},
+    "chiusa");
+  b.addEventListener("click",e=>{
+    e.preventDefault(); e.stopPropagation();
+    const v0=state.extra.find(q=>q.id===x.id)||x;
+    const cur=new Set(v0.closed||[]), at={...(v0.closedAt||{})};
+    if(cur.has(date)){ cur.delete(date); delete at[date]; } else { cur.add(date); at[date]={from:v0.from,to:v0.to}; state.open.add("x-"+x.id+"-"+date); }
+    const next={...v0}; if(cur.size) next.closed=[...cur].sort(); else delete next.closed;
+    if(Object.keys(at).length) next.closedAt=at; else delete next.closedAt;
+    setExtra(state.extra.map(v=>v.id===x.id?next:v));
+    saveExtra(x.id); render();
+  });
+  return b;
+}
+function closedBox(x,date){
+  const cur=(x.closedAt||{})[date]||{from:x.from,to:x.to};
+  const fin=h("input",{type:"time",value:cur.from,"aria-label":"Chiusa dalle"}), tin=h("input",{type:"time",value:cur.to,"aria-label":"Chiusa alle"});
+  const save=()=>{
+    if(!fin.value||!tin.value) return;
+    const v=state.extra.find(q=>q.id===x.id)||x;
+    const next={...v,closedAt:{...(v.closedAt||{}),[date]:{from:fin.value,to:tin.value}}};
+    setExtra(state.extra.map(q=>q.id===x.id?next:q)); saveExtra(x.id);
+  };
+  fin.addEventListener("change",save); tin.addEventListener("change",save);
+  return h("section",{class:"closedbox"},h("p",{class:"label"},"Terrazza chiusa"),
+    h("div",{class:"cbtimes"},h("label",null,"Dalle",fin),h("label",null,"Alle",tin)));
+}
+/* ---- colonnina oraria del giorno (9:30 → 00:00): orario di lavoro dal database (raccolta “lavoro”) ---- */
+const TL_START=9*60+30, TL_END=24*60;
+function tmin(t){ const [a,b]=String(t||"0:0").split(":").map(Number); return a*60+(b||0); }
+function onShift(x,date){
+  const w=state.work[date]; if(!w) return false;
+  let a=tmin(x.from), b=tmin(x.to); if(b<=a) b=TL_END;
+  return Math.max(a,tmin(w[0]))<Math.min(b,tmin(w[1]));
+}
+function dayTrack(date){
+  const w=state.work[date], span=TL_END-TL_START, t=h("div",{class:"dtrack"});
+  if(w){
+    const a=Math.max(tmin(w[0]),TL_START), b=Math.min(tmin(w[1]),TL_END), pct=(b-a)/span*100;
+    const lbl=w[0].replace(/^0/,"")+"–"+w[1].replace(/^0/,"");
+    t.setAttribute("role","img"); t.setAttribute("aria-label","Lavoro dalle "+w[0]+" alle "+w[1]);
+    t.append(h("div",{class:"dfill",title:"Lavoro "+lbl,style:"top:"+((a-TL_START)/span*100)+"%;height:"+pct+"%"},pct>=30?h("span",null,lbl):null));
+  }
+  return h("div",{class:"dcol"},h("span",{class:"dtk"},"9:30"),t,h("span",{class:"dtk"},"00:00"));
+}
+function xcard(x,date){
+  const id="x-"+x.id+"-"+date;
+  const d=h("details",{class:"ev vx",id:"ev-"+id});
+  if(state.open.has(id)) d.open=true;
+  d.addEventListener("toggle",()=>{ d.open?state.open.add(id):state.open.delete(id); });
+  d.addEventListener("dragover",e=>{ e.preventDefault(); d.classList.add("dropok"); });
+  d.addEventListener("dragleave",e=>{ if(!d.contains(e.relatedTarget)) d.classList.remove("dropok"); });
+  d.addEventListener("drop",e=>{
+    e.preventDefault(); d.classList.remove("dropok");
+    let v=""; try{ v=e.dataTransfer.getData("text/plain"); }catch(x){}
+    const [dd,sid]=v.split("|"); if(dd===date&&sid) assignShift(date,sid,x.id);
+  });
+  const staff=x.staff||[], mk=x.names||[], dbl=xDoubles(x,date), rep=repeatText(x);
+  { const st=placeStripe(x.places||[]); d.style.setProperty("--stripe",st.bar); d.style.setProperty("--tint",st.tint); }
+  const places=(x.places||[]).length
+    ?x.places.map(p=>h("span",{class:"tag pl",style:"--c:var(--pl-"+p+")"},PLACE_LABEL[p]||p))
+    :[h("span",{class:"tag tq"},"luogo non indicato")];
+  const list=(arr,empty)=>arr.length?h("div",{class:"xn"},arr.map(n=>h("span",{class:"nm"},n))):h("span",{class:"empty"},empty);
+  const base=x.repeat!=="none"?"Elimina tutta la serie":"Elimina evento";
+  const del=h("button",{class:"btn alt",type:"button"},base);
+  let armed=false;
+  del.addEventListener("click",()=>{
+    if(!armed){ armed=true; del.textContent="Conferma eliminazione"; setTimeout(()=>{armed=false;del.textContent=base;},4000); return; }
+    removeExtra(x.id);
+  });
+  d.append(
+    h("summary",null,
+      h("div",{class:"when"},h("div",{class:"times"},h("span",{class:"time"},x.from+"–"+x.to))),
+      h("div",{class:"sinfo"},
+        h("div",{class:"tags"},places),
+        h("h3",null,x.title,onShift(x,date)?h("span",{class:"wstar",title:"Sei in turno durante questo evento","aria-label":"sei in turno"},"∗"):null),
+        h("div",{class:"meta"},
+          h("span",{class:"mc","data-xmc":x.id+"|"+date,hidden:true}),
+          (x.places||[]).includes("terrazza")?terraceSwitch(x,date):null,
+          rep?h("span",{class:"mc"},rep):null,
+          dbl.length?h("span",{class:"xwarn"},"Persone in doppio"):null)),
+      h("div",{class:"chev","aria-hidden":"true"})),
+    h("div",{class:"body"},
+      x.note?h("p",{class:"sub",style:"white-space:pre-wrap;overflow-wrap:anywhere"},x.note):null,
+      rep?h("p",{class:"sub"},rep+". Modifica ed eliminazione valgono per tutta la serie."):null,
+      dbl.length?h("p",{class:"xwarn"},"Stesse persone in un altro evento nello stesso orario: "+dbl.join(", ")):null,
+      (x.places||[]).includes("terrazza")&&(x.closed||[]).includes(date)?closedBox(x,date):null,
+      staff.length?h("section",{class:"evshifts",style:"border-top:0;padding-top:0"},h("p",{class:"label"},"Personale GRES"),list(staff,"")):null,
+      h("section",{class:"evshifts","data-xsec":"1",hidden:true},h("p",{class:"label"},"Maschere in turno"),h("ul",{class:"shiftlist","data-xs":x.id+"|"+date})),
+      h("div",{class:"xact"},h("button",{class:"btn",type:"button",onclick:()=>editExtra(x.id)},"Modifica"),del)));
+  return d;
+}
+function pickInto(box,list,name,replaceWith){
+  const cur=replaceWith?new Set(replaceWith):new Set([...box.querySelectorAll("input:checked")].map(i=>i.value));
+  const all=[...list,...[...cur].filter(v=>!list.includes(v))];
+  box.replaceChildren();
+  if(!all.length){ box.append(h("span",{class:"empty"},name==="staff"?"Aggiungi prima i nomi del personale GRES nell’elenco qui sopra.":"Aggiungi prima i nomi nell’elenco delle maschere.")); return; }
+  all.forEach(n=>{ const i=h("input",{type:"checkbox",name,value:n}); if(cur.has(n)) i.checked=true; box.append(h("label",null,i,n)); });
+}
+function syncRepeat(){ $("#x-until-wrap").hidden=$("#x-rep").value==="none"; }
+function renderXform(){
+  pickInto($("#x-staff"),state.staff,"staff");
+  syncRepeat();
+}
+function resetX(){
+  $("#xform").reset(); state.editing=null;
+  $("#x-submit").textContent="Aggiungi evento"; $("#x-cancel").hidden=true;
+  const m=$("#x-msg"); m.textContent=""; m.className="fmsg";
+  syncRepeat();
+}
+function submitX(e){
+  e.preventDefault();
+  const f=e.currentTarget, msg=$("#x-msg"); msg.textContent=""; msg.className="fmsg";
+  const title=$("#x-title").value.replace(/\s+/g," ").trim(), date=$("#x-date").value, from=$("#x-from").value, to=$("#x-to").value;
+  const rep=$("#x-rep").value, until=$("#x-until").value;
+  const orig=state.editing?state.extra.find(v=>v.id===state.editing):null;
+  if(!title){ msg.textContent="Scrivi il nome dell’evento."; return; }
+  if(!date){ msg.textContent="Scegli la data."; return; }
+  if(date<TODAY && !(orig&&orig.date===date)){ msg.textContent="La data è già passata: l’evento non verrebbe mostrato."; return; }
+  if(!from||!to||from===to){ msg.textContent="Controlla gli orari: inizio e fine devono essere diversi."; return; }
+  const places=[...f.querySelectorAll("input[name=place]:checked")].map(i=>i.value);
+  if(!places.length){ msg.textContent="Scegli almeno un luogo."; return; }
+  if(rep!=="none"){
+    if(!until){ msg.textContent="Scegli fino a quando ripetere l’evento."; return; }
+    if(until<date){ msg.textContent="La data finale è prima della data di inizio."; return; }
+    if(datesOf({date,repeat:rep,until}).length>=400){ msg.textContent="Troppe ripetizioni: accorcia il periodo."; return; }
+  }
+  const staff=[...f.querySelectorAll("input[name=staff]:checked")].map(i=>i.value);
+  const names=orig?(orig.names||[]):[];
+  const note=$("#x-note").value.replace(/[ \t]+\n/g,"\n").trim();
+  const ev={id:state.editing||(Date.now().toString(36)+Math.random().toString(36).slice(2,6)),title,date,from,to,places,repeat:rep,staff,names};
+  if(rep!=="none") ev.until=until;
+  if(note) ev.note=note;
+  if(orig&&orig.closed&&orig.closed.length) ev.closed=orig.closed;
+  if(orig&&orig.closedAt) ev.closedAt=orig.closedAt;
+  setExtra(state.extra.filter(x=>x.id!==ev.id).concat(ev));
+  saveExtra(ev.id);
+  resetX(); render();
+  msg.className="fmsg ok";
+  msg.textContent=state.filter==="cal"?"Evento salvato.":"Evento salvato. Lo vedi nel filtro Calendario progetti.";
+}
+function editExtra(id){
+  const x=state.extra.find(v=>v.id===id); if(!x) return;
+  state.editing=id;
+  $("#x-title").value=x.title; $("#x-date").value=x.date; $("#x-from").value=x.from; $("#x-to").value=x.to;
+  $("#x-note").value=x.note||""; $("#x-rep").value=x.repeat||"none"; $("#x-until").value=x.until||"";
+  document.querySelectorAll("#x-placebox input").forEach(i=>{ i.checked=(x.places||[]).includes(i.value); });
+  pickInto($("#x-staff"),state.staff,"staff",x.staff||[]);
+  syncRepeat();
+  $("#x-submit").textContent="Salva modifiche"; $("#x-cancel").hidden=false;
+  const m=$("#x-msg"); m.textContent=""; m.className="fmsg";
+  $("#xdet").open=true;
+  $("#xform").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function removeExtra(id){
+  setExtra(state.extra.filter(x=>x.id!==id));
+  [...state.open].filter(k=>k.startsWith("x-"+id+"-")).forEach(k=>state.open.delete(k));
+  saveExtra(id); if(state.editing===id) resetX(); render();
+}
+
+/* ---------- orari di lavoro (colonnina oraria e asterisco verde) ---------- */
+function renderWork(){
+  const ul=$("#wnames"); ul.replaceChildren();
+  const days=Object.keys(state.work).filter(d=>d>=TODAY).sort();
+  $("#wcount").textContent=days.length?days.length+(days.length===1?" giorno":" giorni"):"";
+  if(!days.length){ ul.append(h("li",{class:"empty",style:"background:none;border:0;padding:0"},"Nessun orario inserito.")); return; }
+  days.forEach(d=>{
+    const w=state.work[d];
+    ul.append(h("li",null,dayTitle(d)+" · "+w[0]+"–"+w[1],
+      h("button",{type:"button","aria-label":"Rimuovi l’orario di "+dayTitle(d),title:"Rimuovi l’orario",onclick:()=>removeWork(d)},"×")));
+  });
+}
+function submitWork(e){
+  e.preventDefault();
+  const msg=$("#w-msg"); msg.textContent=""; msg.className="fmsg";
+  const d=$("#w-date").value, f=$("#w-from").value, t=$("#w-to").value;
+  if(!d){ msg.textContent="Scegli il giorno."; return; }
+  if(!f||!t||f===t){ msg.textContent="Controlla gli orari: inizio e fine devono essere diversi."; return; }
+  state.work={...state.work,[d]:[f,t]}; saveWork(d); render();
+  msg.className="fmsg ok"; msg.textContent="Orario salvato.";
+}
+function removeWork(d){ const n={...state.work}; delete n[d]; state.work=n; saveWork(d); render(); }
+
+/* ---------- salvataggio ---------- */
+function enqueue(key,fn){
+  const prev=state.queue[key]||Promise.resolve();
+  state.queue[key]=prev.then(fn).catch(()=>setStore("Non è stato possibile salvare in modo condiviso: la modifica resta solo su questa pagina."));
+}
+/* localStorage è solo una copia (cache) dell’ultimo stato del database, per aprire la pagina subito anche senza rete */
+function saveLocal(){ try{ localStorage.setItem(LS_KEY,JSON.stringify({roster:state.roster,staff:state.staff,extra:state.extra,venues:state.venues,days:state.days,work:state.work})); }catch(e){} }
+function saveWork(d){
+  if(state.db){ const w=state.work[d]; enqueue("w-"+d,()=>w?state.db.doc("lavoro/"+d).set({from:w[0],to:w[1]}):state.db.doc("lavoro/"+d).delete()); }
+  else saveLocal();
+}
+function saveStaff(){
+  if(state.db){ const names=[...state.staff]; enqueue("staff",()=>state.db.doc("roster/staff").set({names})); }
+  else saveLocal();
+}
+function saveExtra(id){
+  if(state.db){
+    const ev=state.extra.find(x=>x.id===id);
+    enqueue("x-"+id,()=>ev?state.db.doc("extra/"+id).set(ev):state.db.doc("extra/"+id).delete());
+  } else saveLocal();
+}
+function saveVenues(){
+  if(state.db){ const map={...state.venues}; enqueue("venues",()=>state.db.doc("sedi/eventi").set({map})); }
+  else saveLocal();
+}
+function saveRoster(){
+  if(state.db){ const names=[...state.roster]; enqueue("roster",()=>state.db.doc("roster/all").set({names})); }
+  else saveLocal();
+}
+function saveDay(date){
+  if(state.db){ const shifts=[...(state.days[date]||[])]; enqueue("d-"+date,()=>state.db.doc("giorni/"+date).set({shifts})); }
+  else saveLocal();
+}
+function sig(){ return allGroups().filter(g=>g.g!=="rec"&&dayShifts(g.g).length).map(g=>g.g+":"+dayShifts(g.g).map(s=>s.id+(s.evId||"")).join("/")).join(","); }
+function setStore(t){ $("#store").textContent=t; }
+function loadLocal(){
+  let raw=null; try{ raw=JSON.parse(localStorage.getItem(LS_KEY)||"null"); }catch(e){}
+  state.roster=raw&&raw.roster?raw.roster:[];
+  state.days=raw&&raw.days?raw.days:{};
+  state.staff=raw&&raw.staff?raw.staff:[];
+  state.venues=raw&&raw.venues?raw.venues:{};
+  state.work=raw&&raw.work?raw.work:{};
+  setExtra(raw&&raw.extra?raw.extra.map(normX):[]);
+  render();
+}
+
+/* ---------- avvio ---------- */
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  state.filter=b.dataset.f;
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  render();
+}));
+/* calendario a tendina (fatto in pagina: il selettore nativo non si apre in tutti i browser) */
+let calM=null;
+const pad2=n=>String(n).padStart(2,"0");
+function dayHasItems(d){
+  if(state.filter==="cal") return extraFor(d).length>0 || freeShifts(d).length>0;
+  return EVENTS.some(e=>e.g===d&&visibleEv(e));
+}
+function closeCal(){ $("#calpop").hidden=true; $("#calbtn").setAttribute("aria-expanded","false"); }
+function buildCal(){
+  const pop=$("#calpop"); pop.replaceChildren();
+  const [Y,M]=calM.split("-").map(Number);
+  const first=new Date(Date.UTC(Y,M-1,1,12));
+  const move=n=>{ calM=new Date(Date.UTC(Y,M-1+n,1,12)).toISOString().slice(0,7); buildCal(); };
+  const prev=h("button",{type:"button",class:"cnav","aria-label":"Mese precedente",onclick:()=>move(-1)},"‹");
+  prev.disabled=calM<=TODAY.slice(0,7);
+  const head=h("div",{class:"chead"},prev,
+    h("strong",null,first.toLocaleDateString("it-IT",{month:"long",year:"numeric",timeZone:"UTC"})),
+    h("button",{type:"button",class:"cnav","aria-label":"Mese successivo",onclick:()=>move(1)},"›"));
+  const grid=h("div",{class:"cgridm"});
+  ["L","M","M","G","V","S","D"].forEach(l=>grid.append(h("span",{class:"cwd","aria-hidden":"true"},l)));
+  const off=(first.getUTCDay()+6)%7, n=new Date(Date.UTC(Y,M,0)).getUTCDate();
+  for(let i=0;i<off;i++) grid.append(h("span"));
+  for(let d=1;d<=n;d++){
+    const date=calM+"-"+pad2(d);
+    const b=h("button",{type:"button",class:"cd"+(date===state.day?" sel":"")+(dayHasItems(date)?" has":"")+(date===TODAY?" today":""),"aria-label":dayTitle(date)+(dayHasItems(date)?", con eventi":"")},String(d));
+    b.disabled=date<TODAY;
+    b.addEventListener("click",()=>{ state.day=date; closeCal(); render(); });
+    grid.append(b);
+  }
+  pop.append(head,grid,h("div",{class:"cfoot"},h("span",{class:"cleg"},"Il punto indica i giorni con eventi"),
+    h("button",{type:"button",class:"btn alt",onclick:()=>{ state.day=""; closeCal(); render(); }},"Tutti i giorni")));
+}
+$("#calbtn").addEventListener("click",()=>{
+  const pop=$("#calpop");
+  if(!pop.hidden){ closeCal(); return; }
+  calM=(state.day||TODAY).slice(0,7); buildCal(); pop.hidden=false; $("#calbtn").setAttribute("aria-expanded","true");
+});
+document.addEventListener("click",e=>{ if(!$("#calpop").hidden && !e.composedPath().includes($(".dpick"))) closeCal(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("#calpop").hidden){ closeCal(); $("#calbtn").focus(); } });
+$("#dclr").addEventListener("click",()=>{ state.day=""; render(); });
+$("#rform").addEventListener("submit",e=>{e.preventDefault();addRoster()});
+$("#sform2").addEventListener("submit",e=>{e.preventDefault();addStaff()});
+PLACES.forEach(([id,l])=>$("#x-placebox").append(h("label",{class:"pl",style:"--c:var(--pl-"+id+")"},h("input",{type:"checkbox",name:"place",value:id}),l)));
+$("#x-date").min=TODAY;
+$("#x-until").min=TODAY;
+$("#x-rep").addEventListener("change",syncRepeat);
+$("#xform").addEventListener("submit",submitX);
+{ const nt=$("#x-note"); const fit=()=>{ nt.style.height="auto"; nt.style.height=Math.min(nt.scrollHeight+2,300)+"px"; }; nt.addEventListener("input",fit); $("#xdet").addEventListener("toggle",fit); }
+$("#x-cancel").addEventListener("click",resetX);
+$("#wform").addEventListener("submit",submitWork);
+
+/* app installabile: service worker per l’apertura senza rete */
+if("serviceWorker" in navigator) window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+
+/* ---------- accesso con email e database condiviso (Firebase) ---------- */
+const lsGet=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const lsSet=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
+const lsDel=k=>{ try{ localStorage.removeItem(k); }catch(e){} };
+const LS_MAIL="gres-email";
+const CFG=window.FIREBASE_CONFIG;
+const FB_OK=!!(window.firebase&&CFG&&CFG.apiKey&&!/INCOLLA/.test(CFG.apiKey));
+let unsubs=[];
+function showData(on){ ["#rgrid","#xdet","#wdet"].forEach(s=>{ $(s).hidden=!on; }); $("#login").hidden=on; }
+function clearData(){ state.roster=[]; state.staff=[]; state.venues={}; state.days={}; state.work={}; setExtra([]); }
+function stopShared(){ unsubs.forEach(u=>{ try{ u(); }catch(e){} }); unsubs=[]; state.db=null; }
+
+function connect(db){
+  state.db=db;
+  setStore("Turni e nomi sono salvati nel database condiviso e visibili ai colleghi ammessi.");
+  const timer=setTimeout(()=>setStore("Il database condiviso non risponde: i dati mostrati potrebbero non essere aggiornati."),10000);
+  const live=s=>{ if(!s.metadata.fromCache) clearTimeout(timer); };
+  let failed=false;
+  const fail=err=>{
+    if(failed) return; failed=true; clearTimeout(timer);
+    if(err&&err.code==="permission-denied"){
+      stopShared(); clearData(); lsDel(LS_KEY); showData(false); render();
+      const m=$("#lmsg"); m.className="fmsg";
+      m.textContent="L’email con cui sei entrato non è tra quelle ammesse. Chiedi a chi gestisce l’app di aggiungerla, poi ricarica la pagina.";
+      setStore("");
+    } else setStore("Il database condiviso non è raggiungibile: vedi l’ultima copia salvata su questo dispositivo.");
+  };
+  unsubs.push(db.doc("roster/all").onSnapshot(s=>{
+    live(s);
+    const n=s.exists?(s.data()||{}).names:null;
+    state.roster=Array.isArray(n)?n:[];
+    saveLocal(); renderAll();
+  },fail));
+  unsubs.push(db.collection("giorni").onSnapshot(snap=>{
+    live(snap);
+    const next={};
+    snap.docs.forEach(d=>{ const s=(d.data()||{}).shifts; if(Array.isArray(s)) next[d.id]=s; });
+    const before=sig(); state.days=next;
+    saveLocal(); sig()!==before?render():renderAll();
+  },fail));
+  unsubs.push(db.doc("roster/staff").onSnapshot(s=>{
+    live(s);
+    const n=s.exists?(s.data()||{}).names:null;
+    state.staff=Array.isArray(n)?n:[];
+    saveLocal(); renderAll();
+  },fail));
+  unsubs.push(db.doc("sedi/eventi").onSnapshot(s=>{
+    live(s);
+    const m=s.exists?(s.data()||{}).map:null;
+    state.venues=m&&typeof m==="object"?{...m}:{};
+    saveLocal(); render();
+  },fail));
+  unsubs.push(db.collection("extra").onSnapshot(snap=>{
+    live(snap);
+    setExtra(snap.docs.map(d=>normX({...d.data(),id:d.id})).filter(x=>x.title&&x.date&&x.from&&x.to));
+    saveLocal(); render();
+  },fail));
+  unsubs.push(db.collection("lavoro").onSnapshot(snap=>{
+    live(snap);
+    const w={};
+    snap.docs.forEach(d=>{ const v=d.data()||{}; if(v.from&&v.to) w[d.id]=[v.from,v.to]; });
+    state.work=w;
+    saveLocal(); render();
+  },fail));
+}
+
+if(!FB_OK){
+  /* database non configurato (o librerie non caricate): la pagina funziona solo su questo dispositivo */
+  showData(true);
+  setStore("Database condiviso non configurato: turni e nomi restano su questo dispositivo.");
+  loadLocal();
+} else {
+  firebase.initializeApp(CFG);
+  const auth=firebase.auth(), fs=firebase.firestore();
+  fs.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  showData(false); loadLocal();
+  let pendingLink=auth.isSignInWithEmailLink(location.href)?location.href:null;
+  const lmsg=$("#lmsg");
+  const cleanUrl=()=>{ try{ history.replaceState(null,"",location.pathname); }catch(e){} };
+  const finishLink=async email=>{
+    lmsg.className="fmsg ok"; lmsg.textContent="Accesso in corso…";
+    try{ await auth.signInWithEmailLink(email,pendingLink); lmsg.textContent=""; }
+    catch(e){
+      lmsg.className="fmsg";
+      lmsg.textContent=(e.code==="auth/invalid-action-code"||e.code==="auth/expired-action-code")
+        ?"Il link è scaduto o è già stato usato: chiedine uno nuovo."
+        :e.code==="auth/invalid-email"?"L’email non corrisponde a quella a cui è arrivato il link."
+        :"Accesso non riuscito ("+(e.code||"errore")+").";
+    }
+    pendingLink=null; cleanUrl();
+  };
+  if(pendingLink){
+    const m=lsGet(LS_MAIL);
+    if(m) finishLink(m);
+    else { lmsg.className="fmsg ok"; lmsg.textContent="Per completare l’accesso scrivi di nuovo la tua email."; }
+  }
+  $("#lmail").value=lsGet(LS_MAIL)||"";
+  $("#lform").addEventListener("submit",async e=>{
+    e.preventDefault(); lmsg.className="fmsg"; lmsg.textContent="";
+    const email=$("#lmail").value.trim().toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ lmsg.textContent="Scrivi un indirizzo email valido."; return; }
+    lsSet(LS_MAIL,email);
+    if(pendingLink){ finishLink(email); return; }
+    try{
+      await auth.sendSignInLinkToEmail(email,{url:location.origin+location.pathname,handleCodeInApp:true});
+      lmsg.className="fmsg ok";
+      lmsg.textContent="Ti abbiamo mandato un link a "+email+". Aprilo da questo dispositivo per entrare (controlla anche lo spam).";
+    }catch(err){
+      lmsg.textContent=err.code==="auth/quota-exceeded"
+        ?"Oggi sono già state mandate troppe email di accesso: riprova domani."
+        :"Non è stato possibile mandare il link ("+(err.code||"errore")+").";
+    }
+  });
+  $("#logout").addEventListener("click",()=>auth.signOut());
+  auth.onAuthStateChanged(user=>{
+    stopShared();
+    if(!user){
+      clearData(); lsDel(LS_KEY); showData(false); $("#acct").hidden=true;
+      setStore("Accedi per vedere e modificare turni, nomi e calendario progetti.");
+      render(); return;
+    }
+    $("#amail").textContent=user.email||""; $("#acct").hidden=false;
+    showData(true);
+    connect(fs);
+  });
+}
+
+/* ---------- programma del sito da events.json ---------- */
+/* controllo minimo: un file rovinato non sostituisce l’ultima copia buona salvata su questo dispositivo */
+function eventsOk(d){
+  if(!d||typeof d!=="object"||!/^\d{4}-\d{2}-\d{2}$/.test(d.aggiornato||"")||!Array.isArray(d.groups)||!Array.isArray(d.events)||!d.events.length) return false;
+  const gs=new Set(d.groups.map(g=>g&&g.g));
+  const hm=/^\d{2}:\d{2}$/;
+  return d.groups.every(g=>g&&typeof g.g==="string"&&typeof g.title==="string")
+    && d.events.every(e=>e&&typeof e.id==="string"&&gs.has(e.g)&&Array.isArray(e.times)&&e.times.length
+      &&["671","plus","?"].includes(e.venue)&&typeof e.kind==="string"&&typeof e.title==="string"&&typeof e.sub==="string"
+      &&Array.isArray(e.slot)&&e.slot.length===2&&hm.test(e.slot[0])&&hm.test(e.slot[1])
+      &&e.bk&&typeof e.bk.t==="string"&&typeof e.bk.need==="boolean"
+      &&Array.isArray(e.desc)&&e.book&&typeof e.book.text==="string");
+}
+const LS_EV="gres-eventi";
+function useEvents(d){ EVENTS=d.events; GROUPS=d.groups; $("#upd").textContent=fmtLong(d.aggiornato); render(); }
+async function loadEvents(){
+  let cached=null; try{ cached=JSON.parse(lsGet(LS_EV)||"null"); }catch(e){}
+  if(!eventsOk(cached)) cached=null;
+  if(cached) useEvents(cached);
+  try{
+    const r=await fetch("events.json",{cache:"no-cache"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d=await r.json();
+    if(!eventsOk(d)) throw new Error("events.json non valido");
+    const s=JSON.stringify(d);
+    if(!cached||s!==JSON.stringify(cached)){ lsSet(LS_EV,s); useEvents(d); }
+  }catch(e){
+    if(!cached) $("#upd").textContent="… (programma non disponibile: serve la rete)";
+  }
+}
+loadEvents();
+</script>
+
+</body></html>

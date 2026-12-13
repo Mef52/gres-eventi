@@ -1,0 +1,29 @@
+rules_version = '2';
+// Regole di sicurezza del database (Firestore).
+// Le incolli in: console Firebase > Firestore Database > Regole > Pubblica.
+//
+// Chi può leggere e scrivere: solo chi ha fatto l'accesso con il link via email
+// e la cui email (in minuscolo) esiste come documento nella raccolta "ammessi".
+// La raccolta "ammessi" si modifica SOLO dalla console Firebase, mai dalla pagina.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function ammesso() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/ammessi/$(request.auth.token.email.lower()));
+    }
+
+    // elenco delle email ammesse: ognuno può solo controllare la propria
+    match /ammessi/{email} {
+      allow get: if request.auth != null && request.auth.token.email.lower() == email;
+      allow list, create, update, delete: if false;
+    }
+
+    // dati della pagina: maschere, personale, turni, calendario progetti, sedi scelte a mano, orari di lavoro
+    match /{raccolta}/{doc} {
+      allow read, write: if ammesso()
+        && raccolta in ['roster', 'giorni', 'extra', 'sedi', 'lavoro'];
+    }
+  }
+}

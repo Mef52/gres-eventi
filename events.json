@@ -1,0 +1,924 @@
+{
+  "aggiornato": "2026-12-10",
+  "fonte": "https://gresart671.org/calendario/",
+  "groups": [
+    {
+      "g": "rec",
+      "title": "Sempre in corso",
+      "note": "Mostra, visite e corsi ricorrenti"
+    },
+    {
+      "g": "2026-11-12",
+      "title": "Giovedì 12 novembre",
+      "note": "Oggi"
+    },
+    {
+      "g": "2026-11-13",
+      "title": "Venerdì 13 novembre",
+      "note": "Open All · primo giorno"
+    },
+    {
+      "g": "2026-11-14",
+      "title": "Sabato 14 novembre",
+      "note": "Open All · secondo giorno"
+    },
+    {
+      "g": "2026-11-17",
+      "title": "Martedì 17 novembre"
+    },
+    {
+      "g": "2026-11-19",
+      "title": "Giovedì 19 novembre"
+    },
+    {
+      "g": "2026-11-22",
+      "title": "Domenica 22 novembre"
+    },
+    {
+      "g": "2026-11-25",
+      "title": "Mercoledì 25 novembre"
+    },
+    {
+      "g": "2026-11-27",
+      "title": "Venerdì 27 novembre"
+    },
+    {
+      "g": "2026-11-30",
+      "title": "Lunedì 30 novembre"
+    },
+    {
+      "g": "2026-12-02",
+      "title": "Mercoledì 2 dicembre"
+    },
+    {
+      "g": "2026-12-03",
+      "title": "Giovedì 3 dicembre"
+    },
+    {
+      "g": "2026-12-04",
+      "title": "Venerdì 4 dicembre"
+    },
+    {
+      "g": "2026-12-05",
+      "title": "Sabato 5 dicembre"
+    },
+    {
+      "g": "2026-12-09",
+      "title": "Mercoledì 9 dicembre"
+    },
+    {
+      "g": "2026-12-10",
+      "title": "Giovedì 10 dicembre"
+    },
+    {
+      "g": "2026-12-11",
+      "title": "Venerdì 11 dicembre"
+    },
+    {
+      "g": "2026-12-12",
+      "title": "Sabato 12 dicembre"
+    },
+    {
+      "g": "2026-12-14",
+      "title": "Lunedì 14 dicembre"
+    },
+    {
+      "g": "2026-12-18",
+      "title": "Venerdì 18 dicembre"
+    },
+    {
+      "g": "2026-12-19",
+      "title": "Sabato 19 dicembre"
+    },
+    {
+      "g": "2026-12-26",
+      "title": "Sabato 26 dicembre"
+    },
+    {
+      "g": "2026-12-27",
+      "title": "Domenica 27 dicembre"
+    },
+    {
+      "g": "2027-01-15",
+      "title": "Venerdì 15 gennaio 2027"
+    }
+  ],
+  "events": [
+    {
+      "id": "museum-dreams",
+      "g": "rec",
+      "times": [
+        "10:00–21:00"
+      ],
+      "wsub": "fino al 10 gennaio 2027",
+      "venue": "671",
+      "kind": "Mostra",
+      "slot": [
+        "10:00",
+        "21:00"
+      ],
+      "bk": {
+        "t": "Biglietto online",
+        "need": true
+      },
+      "title": "Museum Dreams",
+      "sub": "Isaac Julien · fino al 10 gennaio 2027",
+      "desc": [
+        "È la mostra principale di gres art 671: la prima grande retrospettiva in Italia dedicata a Isaac Julien, artista britannico nato a Londra nel 1960 e conosciuto per le installazioni con film proiettati in sala.",
+        "Si passa tra cinque installazioni filmiche in cui ci si sente dentro le immagini, più sculture, oggetti e fotografie. Il tema è il modo in cui i musei mostrano e conservano le immagini in movimento, e cosa questo dice sul tempo e sulla memoria. Non serve conoscere l’artista: si entra e si cammina tra gli schermi."
+      ],
+      "book": {
+        "text": "Il biglietto si acquista online sulla biglietteria di gres art 671. Sabato 14 novembre l’ingresso è gratuito dalle 10 a mezzanotte, nell’ambito di Open All. Orari di apertura delle mostre: 10:00–21:00.",
+        "links": [
+          {
+            "l": "Acquista il biglietto",
+            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=9789"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visite-julien",
+      "g": "rec",
+      "times": [
+        "Sab 16 · 18",
+        "Dom 11 · 16"
+      ],
+      "wsub": "fino al 10 gennaio 2027",
+      "venue": "671",
+      "kind": "Visita guidata",
+      "slot": [
+        "16:00",
+        "19:00"
+      ],
+      "bk": {
+        "t": "Biglietto online",
+        "need": true
+      },
+      "title": "Visite guidate a Museum Dreams",
+      "sub": "Ogni sabato e ogni domenica",
+      "desc": [
+        "Una guida accompagna il gruppo dentro la mostra di Isaac Julien e spiega le opere una per una. È il modo più semplice per entrare in una mostra di film e installazioni se non si ha familiarità con l’arte contemporanea."
+      ],
+      "book": {
+        "text": "Il biglietto della visita guidata si acquista online sulla biglietteria di gres art 671.",
+        "links": [
+          {
+            "l": "Prenota la visita",
+            "u": "https://ticket.gresart671.org/acquisto/visita-guidata-museum-dreams.aspx"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yoga",
+      "g": "rec",
+      "times": [
+        "Mer 18:30"
+      ],
+      "wsub": "fino al 16 dicembre 2026",
+      "venue": "671",
+      "kind": "Laboratorio",
+      "slot": [
+        "18:30",
+        "19:30"
+      ],
+      "bk": {
+        "t": "A pagamento · prenotazione online",
+        "need": true
+      },
+      "title": "Pratica di yoga",
+      "sub": "Vinyasa yoga con Gaia Bertoli · ogni mercoledì · circa 60 minuti",
+      "desc": [
+        "Un’ora di Vinyasa, uno yoga dinamico in cui una sequenza di posizioni scorre seguendo il respiro. Serve per lavorare su forza, flessibilità e concentrazione.",
+        "È aperto a tutti, anche a chi non ha mai fatto yoga. Porta il tuo tappetino e gli eventuali accessori."
+      ],
+      "book": {
+        "text": "Prenotazione online. Costo: 15 € a lezione (10 € per i member) oppure 45 € per 4 lezioni (30 € per i member). Ogni lezione è confermata solo se ci sono almeno 3 partecipanti. Per domande: telefono o WhatsApp +39 352 2832734 negli orari di apertura.",
+        "links": [
+          {
+            "l": "Prenota una lezione",
+            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=12237"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sound-undesign",
+      "g": "2026-11-13",
+      "times": [
+        "18:30"
+      ],
+      "venue": "?",
+      "kind": "Musica dal vivo",
+      "slot": [
+        "18:30",
+        "20:30"
+      ],
+      "bk": {
+        "t": "Gratuito",
+        "need": false
+      },
+      "title": "Sound Undesign 7",
+      "sub": "Open All · live degli studenti di Sound Design",
+      "desc": [
+        "Concerto di apertura della festa. Suonano quintessenza, Mateo., holy e LUKZJA, studenti del corso di Sound Design del Politecnico delle Arti di Bergamo (l’Accademia Carrara), a cura dell’artista Riccardo Benassi.",
+        "Sono live di musica elettronica e di suoni sperimentali, pensati e costruiti durante il corso. È una serata per ascoltare giovani autori all’inizio del loro percorso."
+      ],
+      "book": {
+        "text": "Ingresso gratuito. Sulla pagina ufficiale non è indicata una prenotazione per questo live."
+      }
+    },
+    {
+      "id": "utopia-crew",
+      "g": "2026-11-13",
+      "times": [
+        "21:30"
+      ],
+      "venue": "?",
+      "kind": "Musica / festa",
+      "slot": [
+        "21:30",
+        "00:00"
+      ],
+      "bk": {
+        "t": "Gratuito · prenotazione obbligatoria",
+        "need": true
+      },
+      "title": "Utōpia Crew",
+      "sub": "Open All · la musica elettronica incontra luoghi inattesi",
+      "desc": [
+        "Utōpia Crew è un collettivo bergamasco di musica elettronica. Porta una selezione tra house, indie dance e techno per la prima serata di festa nel nuovo spazio.",
+        "Si va per ballare e ascoltare musica da club in un ex edificio industriale."
+      ],
+      "book": {
+        "text": "Ingresso gratuito con prenotazione obbligatoria online.",
+        "links": [
+          {
+            "l": "Prenota",
+            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=12449"
+          }
+        ]
+      }
+    },
+    {
+      "id": "julien-gratis",
+      "g": "2026-11-14",
+      "times": [
+        "10:00–24:00"
+      ],
+      "venue": "671",
+      "kind": "Mostra",
+      "slot": [
+        "10:00",
+        "00:00"
+      ],
+      "bk": {
+        "t": "Gratuito",
+        "need": false
+      },
+      "title": "Museum Dreams a ingresso gratuito",
+      "sub": "Open All · mostra aperta fino a mezzanotte",
+      "desc": [
+        "Per tutta la giornata la mostra di Isaac Julien (vedi la scheda “Museum Dreams”) si visita gratis, fino a mezzanotte. È l’occasione per vederla senza biglietto."
+      ],
+      "book": {
+        "text": "Ingresso gratuito. Nelle fonti non è indicata una prenotazione per la sola visita della mostra."
+      }
+    },
+    {
+      "id": "naoto",
+      "g": "2026-11-14",
+      "times": [
+        "Tutto il giorno"
+      ],
+      "venue": "?",
+      "kind": "Installazione sonora",
+      "slot": [
+        "10:00",
+        "00:00"
+      ],
+      "bk": {
+        "t": "Gratuito",
+        "need": false
+      },
+      "title": "Naoto Soundsystem",
+      "sub": "Open All · l’impianto audio autocostruito",
+      "desc": [
+        "Naoto è un impianto audio costruito a mano, che per tutta la giornata fa da colonna sonora alla festa. Suona le tracce create dagli studenti del Politecnico delle Arti di Bergamo."
+      ],
+      "book": {
+        "text": "Ingresso gratuito."
+      }
+    },
+    {
+      "id": "dance-well",
+      "g": "2026-11-14",
+      "times": [
+        "10:30"
+      ],
+      "venue": "?",
+      "kind": "Laboratorio di danza",
+      "slot": [
+        "10:30",
+        "12:00"
+      ],
+      "bk": {
+        "t": "Gratuito · prenotazione via mail",
+        "need": true
+      },
+      "title": "Dance Well",
+      "sub": "Open All · movement research for Parkinson",
+      "desc": [
+        "Una lezione di danza pensata per le persone con malattia di Parkinson ma aperta a tutti, anche di età diverse. Si fa in luoghi di cultura, senza bisogno di saper ballare.",
+        "Il progetto è nato nel 2013 a Bassano del Grappa e unisce movimento artistico e esercizi riabilitativi, come pratica complementare alla fisioterapia. A Bergamo è a cura di Festival ORLANDO."
+      ],
+      "book": {
+        "text": "Ingresso gratuito. Per partecipare scrivi una mail a:",
+        "email": "desk@gresart671.org",
+        "after": "Posti disponibili fino a esaurimento."
+      }
+    },
+    {
+      "id": "nascosto",
+      "g": "2026-11-14",
+      "times": [
+        "11:30",
+        "14:30",
+        "16:00"
+      ],
+      "wsub": "tre repliche",
+      "venue": "671",
+      "kind": "Visita performativa",
+      "slot": [
+        "11:30",
+        "17:00"
+      ],
+      "bk": {
+        "t": "Gratuito · prenotazione obbligatoria",
+        "need": true
+      },
+      "title": "Nascosto in piena vista",
+      "sub": "Open All · una (non) visita guidata con Elisabetta Consonni e Alessandro Tollari",
+      "desc": [
+        "Sembra una visita guidata, ma non lo è del tutto. L’artista Elisabetta Consonni e il pedagogo Alessandro Tollari accompagnano il pubblico in gres art 671 guardando ciò che di solito nessuno nota: angoli, presenze discrete, cose apparentemente inutili.",
+        "Partendo dalla storia dell’edificio, da fabbrica a spazio culturale, il percorso è vero nella forma e immaginario nel contenuto, con racconti fantastici e surreali sul lavoro, la produzione e il consumo."
+      ],
+      "book": {
+        "text": "Ingresso gratuito con prenotazione obbligatoria. Si prenota una delle tre repliche sulla biglietteria online.",
+        "links": [
+          {
+            "l": "Prenota una replica",
+            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=12484"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mesosauna",
+      "g": "2026-11-14",
+      "times": [
+        "20:00"
+      ],
+      "venue": "?",
+      "kind": "Concerto · Le Cannibale",
+      "slot": [
+        "20:00",
+        "21:00"
+      ],
+      "bk": {
+        "t": "Gratuito · prenotazione",
+        "need": true
+      },
+      "title": "Mesosauna",
+      "sub": "Open All by night · live",
+      "desc": [
+        "Prima parte della serata musicale curata da Le Cannibale, un progetto culturale nato a Milano nel 2011 che mette in relazione musica elettronica, cinema e arti performative.",
+        "Mesosauna suona dal vivo con percussioni, sintetizzatori e strumenti acustici, in un concerto caldo e psichedelico. A Bergamo è la prima volta."
+      ],
+      "book": {
+        "text": "Ingresso gratuito con prenotazione. Una sola prenotazione vale per tutta la serata a cura di Le Cannibale (Mesosauna, Populous, Ivreatronic). Resident Advisor indica età minima 18 anni.",
+        "links": [
+          {
+            "l": "Prenota la serata",
+            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=12450"
+          }
+        ]
+      }
+    },
+    {
+      "id": "populous",
+      "g": "2026-11-14",
+      "times": [
+        "21:00"
+      ],
+      "venue": "?",
+      "kind": "Concerto A/V · Le Cannibale",
+      "slot": [
+        "21:00",
+        "22:00"
+      ],
+      "bk": {
+        "t": "Gratuito · prenotazione",
+        "need": true
+      },
+      "title": "Populous",
+      "sub": "Open All by night · live audiovisivo",
+      "desc": [
+        "Concerto in cui il suono e le immagini vanno insieme. Populous porta l’universo sonoro di Isla Diferente tra ambient, ritmi latini ed elettronica, accompagnato dalle immagini dell’artista visivo Furio Ganz."
+      ],
+      "book": {
+        "text": "Stessa prenotazione della serata Le Cannibale: ingresso gratuito con prenotazione online.",
+        "links": [
+          {
+            "l": "Prenota la serata",
+            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=12450"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ivreatronic",
+      "g": "2026-11-14",
+      "times": [
+        "22:00–24:00"
+      ],
+      "venue": "?",
+      "kind": "DJ set · Le Cannibale",
+      "slot": [
+        "22:00",
+        "00:00"
+      ],
+      "bk": {
+        "t": "Gratuito · prenotazione",
+        "need": true
+      },
+      "title": "Ivreatronic con Foresta ed Enea Pascal",
+      "sub": "Open All by night · chiusura della serata",
+      "desc": [
+        "Ivreatronic è un collettivo di dj, producer e artisti. Chiude la serata con due selezioni tra groove, bassi acidi e cambi di ritmo, insieme a Marco Foresta (dj e percussionista) ed Enea Pascal. Si balla fino a mezzanotte."
+      ],
+      "book": {
+        "text": "Stessa prenotazione della serata Le Cannibale: ingresso gratuito con prenotazione online.",
+        "links": [
+          {
+            "l": "Prenota la serata",
+            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=12450"
+          }
+        ]
+      }
+    },
+    {
+      "id": "odissea-terra",
+      "g": "2026-11-17",
+      "times": [
+        "18:00"
+      ],
+      "venue": "671",
+      "kind": "Incontro",
+      "slot": [
+        "18:00",
+        "20:00"
+      ],
+      "bk": {
+        "t": "Gratuito · prenotazione",
+        "need": true
+      },
+      "title": "Odissea Terra",
+      "sub": "Abitare il futuro. I territori tra turismo, identità e sostenibilità",
+      "desc": [
+        "Ultimo appuntamento di un ciclo di incontri sulla sostenibilità promosso da Fondazione Pesenti con Fondazione Corriere della Sera. Parlano Alessandro D’Avenia, Michil Costa e Miriam Allena; coordina Valentina Iorio del Corriere della Sera.",
+        "Si discute del rapporto tra sviluppo, ambiente e comunità locali: come i territori possono accogliere turismo e crescita senza perdere la propria identità."
+      ],
+      "book": {
+        "text": "Gratuito. Prenotazione richiesta sul sito di Fondazione Corriere della Sera. L’incontro è in presenza e anche in diretta streaming sul canale YouTube della Fondazione.",
+        "links": [
+          {
+            "l": "Prenota sul sito della Fondazione",
+            "u": "https://www.fondazionecorriere.corriere.it/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cities-for-impact",
+      "g": "2026-11-19",
+      "times": [
+        "09:30"
+      ],
+      "wsub": "giornata intera",
+      "venue": "671",
+      "kind": "Convegno",
+      "slot": [
+        "09:30",
+        "18:00"
+      ],
+      "bk": {
+        "t": "Iscrizione online",
+        "need": true
+      },
+      "title": "Cities for Impact",
+      "sub": "Bricks of Democracy · terza edizione",
+      "desc": [
+        "Una giornata dedicata a come si costruiscono le città in cui tutti si sentono parte della comunità. È promossa da SuperUrbanity, che si occupa di innovazione urbana.",
+        "Al mattino amministratori, imprese ed esperti lavorano in tavoli su quattro temi: abitare, vivere, essere, innovare. Le proposte finiscono in un documento per chi decide. Nel pomeriggio il programma “Master of Thought” porta gli interventi di Lucia Scopelliti, Serena Giacomin, Livia Shamir e Franco Arminio."
+      ],
+      "book": {
+        "text": "Iscrizione compilando il modulo sul sito ufficiale dell’evento.",
+        "links": [
+          {
+            "l": "Iscriviti",
+            "u": "https://citiesforimpact.superurbanity.com/#partecipa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seme-santo",
+      "g": "2026-11-25",
+      "times": [
+        "18:30"
+      ],
+      "venue": "?",
+      "kind": "Presentazione di libro",
+      "slot": [
+        "18:30",
+        "20:30"
+      ],
+      "bk": {
+        "t": "Prenotazione · member dall’11/11, tutti dal 18/11",
+        "need": true
+      },
+      "title": "Il seme santo. La poetica di Anselm Kiefer",
+      "sub": "Massimo Recalcati presenta il suo libro",
+      "desc": [
+        "Massimo Recalcati, tra gli psicoanalisti più noti in Italia, presenta il suo libro sull’artista tedesco Anselm Kiefer. Il filo del libro è come un’esperienza di trauma e di rovine, a partire dall’infanzia di Kiefer nella Germania devastata dalla guerra, possa trasformarsi in poesia e in un nuovo inizio.",
+        "È un incontro su arte e memoria adatto anche a chi non ha letto nulla di Kiefer: si parte dal racconto dell’autore."
+      ],
+      "book": {
+        "text": "Prenotazioni sul sito della Fiera dei Librai. Dall’11 novembre per chi ha la Liber Card o la membership di gres art 671; per tutti dal 18 novembre.",
+        "links": [
+          {
+            "l": "Pagina di prenotazione",
+            "u": "https://fieradeilibrai.it/librai-per-un-anno/programma-nov-25-gen-26/massimo-recalcati.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bergonzoni",
+      "g": "2026-11-27",
+      "times": [
+        "18:30"
+      ],
+      "venue": "?",
+      "kind": "Incontro",
+      "slot": [
+        "18:30",
+        "20:30"
+      ],
+      "bk": {
+        "t": "Solo Liber Card e member",
+        "need": true
+      },
+      "title": "Non sono scrittore ma scritturato, non sono autore ma autorizzato",
+      "sub": "Incontro con Alessandro Bergonzoni",
+      "desc": [
+        "Incontro con Alessandro Bergonzoni, comico, cabarettista, drammaturgo, scrittore e artista visivo italiano noto per un linguaggio fatto di giochi di parole e immagini surreali.",
+        "Il tema è la scrittura e i libri che finiscono al macero senza essere mai stati letti."
+      ],
+      "book": {
+        "text": "Prenotabile solo da chi ha la Liber Card o la membership di gres art 671, dal 13 novembre. Per gli altri la pagina ufficiale non indica ancora come prenotare: controlla il sito più avanti.",
+        "links": [
+          {
+            "l": "Programma ufficiale",
+            "u": "https://gresart671.org/calendario/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "parlare-con",
+      "g": "2026-12-04",
+      "times": [
+        "17:00"
+      ],
+      "venue": "?",
+      "kind": "Incontro",
+      "slot": [
+        "17:00",
+        "19:00"
+      ],
+      "bk": {
+        "t": "Gratuito",
+        "need": false
+      },
+      "title": "Parlare con, non parlare di",
+      "sub": "Talk accessibile con Valentina Tomirotti · Giornata internazionale delle persone con disabilità",
+      "desc": [
+        "Un incontro sul modo in cui si parla di disabilità e su come viene rappresentata. Il tema è la differenza tra parlare con le persone e parlare di loro. Organizzato dal Comune di Bergamo e da CSV Bergamo ETS.",
+        "Parla Valentina Tomirotti, giornalista e attivista per i diritti delle persone con disabilità, in dialogo con la giornalista Lucia Cappelluzzo. Aprono Marcella Messina (assessora alle Politiche sociali) e Oscar Bianchi (presidente di CSV Bergamo ETS). Nella seconda parte le associazioni del territorio possono fare domande a Tomirotti.",
+        "È presente un interprete LIS e ci sono i sottotitoli."
+      ],
+      "book": {
+        "text": "Partecipazione libera e gratuita. Sulla pagina ufficiale non è indicata una prenotazione. La pagina non dice in quale sala si svolge."
+      }
+    },
+    {
+      "id": "burattini-cortesi",
+      "g": "2026-12-05",
+      "times": [
+        "16:30"
+      ],
+      "venue": "?",
+      "kind": "Teatro per bambini",
+      "slot": [
+        "16:30",
+        "17:30"
+      ],
+      "bk": {
+        "t": "A pagamento · prevendita via mail",
+        "need": true
+      },
+      "title": "… E vissero felici e contenti",
+      "sub": "Compagnia I Burattini Cortesi · I teatri dei bambini, Burattini a Natale · dai 3 anni",
+      "desc": [
+        "Uno spettacolo di burattini della tradizione bergamasca, di circa 60 minuti, adatto a tutta la famiglia dai 3 anni in su. Una principessa e un pastore innamorati sono ostacolati dal principe Korvak, aiutato dalla strega Micillina. Interviene Gioppino, la maschera bergamasca dei burattini, e si chiude con un ballo tradizionale.",
+        "Alla fine la compagnia risponde alle domande del pubblico. Fa parte della rassegna I teatri dei bambini, organizzata da Associazione Arts con gres art 671 nell’ambito di Santa Lucia 2026."
+      ],
+      "book": {
+        "text": "Biglietto 8 € (adulti e bambini dai 3 anni); carnet da 5 ingressi 35 €. La prevendita si fa con bonifico bancario: scrivi a",
+        "email": "iteatrideibambini@gmail.com",
+        "after": "La biglietteria apre un’ora prima dello spettacolo. Telefono 035 211211, cellulare 375 547 8181. La pagina non dice in quale sala si svolge."
+      }
+    },
+    {
+      "id": "storie-fiocchi",
+      "g": "2026-12-12",
+      "times": [
+        "16:30"
+      ],
+      "venue": "?",
+      "kind": "Teatro per bambini",
+      "slot": [
+        "16:30",
+        "17:30"
+      ],
+      "bk": {
+        "t": "A pagamento · prevendita via mail",
+        "need": true
+      },
+      "title": "Storie con i fiocchi",
+      "sub": "Teatro Gioco Vita · I teatri dei bambini, Burattini a Natale · dai 3 anni",
+      "desc": [
+        "Teatro di narrazione e di oggetti, di circa 60 minuti. Una narratrice, dietro una finestra, trasforma oggetti di tutti i giorni in personaggi e storie, per bambini che aspettano la neve la notte di Santa Lucia.",
+        "Alla fine le compagnie rispondono alle domande del pubblico. Lo spettacolo rientra nel calendario di Santa Lucia 2026 del Comune di Bergamo."
+      ],
+      "book": {
+        "text": "Biglietto 8 € (adulti e bambini dai 3 anni); carnet da 5 ingressi 35 €. La prevendita si fa con bonifico bancario: scrivi a",
+        "email": "iteatrideibambini@gmail.com",
+        "after": "La biglietteria apre un’ora prima dello spettacolo. Telefono 035 211211, cellulare 375 547 8181. La pagina non dice in quale sala si svolge."
+      }
+    },
+    {
+      "id": "zuccalunga",
+      "g": "2026-12-19",
+      "times": [
+        "16:30"
+      ],
+      "venue": "?",
+      "kind": "Teatro per bambini",
+      "slot": [
+        "16:30",
+        "17:30"
+      ],
+      "bk": {
+        "t": "A pagamento · prevendita via mail",
+        "need": true
+      },
+      "title": "Natale a casa Zuccalunga",
+      "sub": "Compagnia Baraca & Böratì · I teatri dei bambini, Burattini a Natale · dai 3 anni",
+      "desc": [
+        "Spettacolo di burattini della tradizione bergamasca, di circa 60 minuti. Gioppino, la moglie Margì e il figlio Bortolino preparano il Natale, ma il padrone del condominio, il signor Bramburger, detesta le feste.",
+        "Alla fine la compagnia risponde alle domande del pubblico sulla messa in scena."
+      ],
+      "book": {
+        "text": "Biglietto 8 € (adulti e bambini dai 3 anni); carnet da 5 ingressi 35 €. La prevendita si fa con bonifico bancario: scrivi a",
+        "email": "iteatrideibambini@gmail.com",
+        "after": "La biglietteria apre un’ora prima dello spettacolo. Telefono 035 211211, cellulare 375 547 8181. La pagina non dice in quale sala si svolge."
+      }
+    },
+    {
+      "id": "pinocchio-26",
+      "g": "2026-12-26",
+      "times": [
+        "16:30"
+      ],
+      "venue": "?",
+      "kind": "Teatro per bambini",
+      "slot": [
+        "16:30",
+        "17:30"
+      ],
+      "bk": {
+        "t": "A pagamento · prevendita via mail",
+        "need": true
+      },
+      "title": "Pinocchio di qua e di là",
+      "sub": "Teatro all’Improvviso · I teatri dei bambini, Burattini a Natale · dai 3 anni",
+      "desc": [
+        "Teatro di figura e d’animazione, di circa 60 minuti. Dario Moretti anima disegni, oggetti e sagome con una telecamera e un videoproiettore: le immagini finiscono su un grande schermo e dialogano con le musiche originali di Saya Namikawa.",
+        "Racconta un viaggio tra luoghi fantastici e incontri strani nel mondo di Pinocchio. È realizzato con il contributo dell’Istituto Italiano di Cultura di Tokyo per i 200 anni dalla nascita di Collodi. Alla fine la compagnia risponde alle domande del pubblico."
+      ],
+      "book": {
+        "text": "Biglietto 8 € (adulti e bambini dai 3 anni); carnet da 5 ingressi 35 €. La prevendita si fa con bonifico bancario: scrivi a",
+        "email": "iteatrideibambini@gmail.com",
+        "after": "La biglietteria apre un’ora prima dello spettacolo. Telefono 035 211211, cellulare 375 547 8181. La pagina non dice in quale sala si svolge."
+      }
+    },
+    {
+      "id": "pinocchio-27",
+      "g": "2026-12-27",
+      "times": [
+        "16:30"
+      ],
+      "venue": "?",
+      "kind": "Teatro per bambini",
+      "slot": [
+        "16:30",
+        "17:30"
+      ],
+      "bk": {
+        "t": "A pagamento · prevendita via mail",
+        "need": true
+      },
+      "title": "Pinocchio di qua e di là",
+      "sub": "Teatro all’Improvviso · I teatri dei bambini, Burattini a Natale · dai 3 anni",
+      "desc": [
+        "Teatro di figura e d’animazione, di circa 60 minuti. Dario Moretti anima disegni, oggetti e sagome con una telecamera e un videoproiettore: le immagini finiscono su un grande schermo e dialogano con le musiche originali di Saya Namikawa.",
+        "Racconta un viaggio tra luoghi fantastici e incontri strani nel mondo di Pinocchio. La pagina del 27 dicembre non dice se sia una replica di quella del 26, ma lo spettacolo è lo stesso della rassegna."
+      ],
+      "book": {
+        "text": "Biglietto 8 € (adulti e bambini dai 3 anni); carnet da 5 ingressi 35 €. La prevendita si fa con bonifico bancario: scrivi a",
+        "email": "iteatrideibambini@gmail.com",
+        "after": "La biglietteria apre un’ora prima dello spettacolo. Telefono 035 211211, cellulare 375 547 8181. La pagina non dice in quale sala si svolge."
+      }
+    },
+    {
+      "id": "open-academy-schermi",
+      "g": "2026-12-02",
+      "times": [
+        "18:30"
+      ],
+      "venue": "?",
+      "kind": "Lezione aperta",
+      "slot": [
+        "18:30",
+        "20:30"
+      ],
+      "bk": {
+        "t": "Gratuito · prenotazione",
+        "need": true
+      },
+      "title": "Open Academy: Schermi multipli tra cinema e museo",
+      "sub": "Con Michele Bertolini · Politecnico delle Arti di Bergamo",
+      "desc": [
+        "Una lezione aperta a tutti, organizzata dal Politecnico delle Arti di Bergamo (promossa da Fondazione Pesenti). Racconta come il cinema e il video sono entrati nei musei e nelle mostre.",
+        "Si segue un percorso storico e teorico sulla videoinstallazione, cioè le opere fatte di immagini in movimento proiettate in uno spazio: dai primi esperimenti del primo Novecento fino agli artisti di oggi. Non servono conoscenze di arte o di cinema."
+      ],
+      "book": {
+        "text": "Ingresso libero su prenotazione, dal pulsante “prenota” della pagina dell’evento sulla biglietteria di gres art 671. La pagina non dice in quale sala si svolge.",
+        "links": [
+          {
+            "l": "Prenota",
+            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=11864"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open-academy-museo",
+      "g": "2026-12-09",
+      "times": [
+        "18:30"
+      ],
+      "venue": "?",
+      "kind": "Lezione aperta",
+      "slot": [
+        "18:30",
+        "20:30"
+      ],
+      "bk": {
+        "t": "Gratuito · prenotazione",
+        "need": true
+      },
+      "title": "Open Academy: Chi ha paura del museo?",
+      "sub": "Con Giovanna Brambilla · Politecnico delle Arti di Bergamo",
+      "desc": [
+        "Una lezione aperta a tutti del Politecnico delle Arti di Bergamo (promossa da Fondazione Pesenti) sul rapporto tra arte e museo. Il museo è visto non solo come il posto dove si espongono le opere, ma anche come un luogo dove si può fare critica e attivismo.",
+        "Si parte da un quadro di Jacques-Louis David e si passa per le pratiche artistiche dagli anni Sessanta a oggi, con artisti come Marcel Broodthaers, Andrea Fraser, Maurizio Cattelan e Kader Attia. Il discorso dialoga con la mostra di Isaac Julien."
+      ],
+      "book": {
+        "text": "Ingresso libero su prenotazione, dal pulsante “prenota” della pagina dell’evento sulla biglietteria di gres art 671. La pagina non dice in quale sala si svolge.",
+        "links": [
+          {
+            "l": "Prenota",
+            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=11858"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema-architettura",
+      "g": "2026-12-10",
+      "times": [
+        "19:30"
+      ],
+      "venue": "?",
+      "kind": "Lezione di cinema",
+      "slot": [
+        "19:30",
+        "21:30"
+      ],
+      "bk": {
+        "t": "Biglietto online · 15 € (member 10 €)",
+        "need": true
+      },
+      "title": "Lezioni di cinema: cinema e architettura",
+      "sub": "Con longtake · Public Program di Museum Dreams",
+      "desc": [
+        "Una lezione che mostra come lo spazio racconta una storia al cinema. Si guardano edifici, città e interni di film di Tarkovskij, Carax e Greenaway, per capire come l’architettura guida lo sguardo e costruisce il tempo del racconto.",
+        "Fa parte del ciclo di Lezioni di Cinema curato da longtake ed è legata alla mostra di Isaac Julien. Non servono conoscenze di cinema."
+      ],
+      "book": {
+        "text": "Il biglietto comprende la lezione e l’ingresso alla mostra Museum Dreams. Costo 15 €, member 10 €. Si acquista online sulla biglietteria di gres art 671. La pagina non dice in quale sala si svolge.",
+        "links": [
+          {
+            "l": "Acquista il biglietto",
+            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=11486"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dance-well-dic",
+      "g": "2026-12-12",
+      "times": [
+        "10:30"
+      ],
+      "venue": "671",
+      "kind": "Laboratorio di danza",
+      "slot": [
+        "10:30",
+        "12:00"
+      ],
+      "bk": {
+        "t": "Prenotazione via mail",
+        "need": true
+      },
+      "title": "Dance Well",
+      "sub": "Movement research for Parkinson",
+      "desc": [
+        "Una lezione di danza pensata per le persone con malattia di Parkinson ma aperta a tutti, anche di età diverse. Si fa in luoghi di cultura, senza bisogno di saper ballare.",
+        "Il progetto è nato nel 2013 a Bassano del Grappa e unisce movimento artistico e esercizi riabilitativi, come pratica complementare alla fisioterapia. È a cura di Festival ORLANDO."
+      ],
+      "book": {
+        "text": "Per partecipare scrivi una mail a:",
+        "email": "desk@gresart671.org",
+        "after": "Posti disponibili fino a esaurimento. La pagina non indica un prezzo."
+      }
+    },
+    {
+      "id": "riotta-eroi",
+      "g": "2027-01-15",
+      "times": [
+        "18:30"
+      ],
+      "venue": "?",
+      "kind": "Presentazione di libro",
+      "slot": [
+        "18:30",
+        "20:30"
+      ],
+      "bk": {
+        "t": "Prenotazione · member dall’1/1, tutti dall’8/1",
+        "need": true
+      },
+      "title": "Generose anime di eroi",
+      "sub": "Gianni Riotta presenta il suo libro",
+      "desc": [
+        "Il giornalista Gianni Riotta presenta il suo romanzo, un thriller geopolitico che mette insieme intrighi internazionali, intelligenza artificiale e disinformazione.",
+        "Racconta un mondo sull’orlo del caos, in cui è in gioco il destino delle democrazie."
+      ],
+      "book": {
+        "text": "Prenotazioni sul sito della Fiera dei Librai. Dal 1° gennaio 2027 per chi ha la Liber Card o la membership di gres art 671; per tutti dall’8 gennaio. La pagina non indica un prezzo e non dice in quale sala si svolge.",
+        "links": [
+          {
+            "l": "Pagina di prenotazione",
+            "u": "https://fieradeilibrai.it/librai-per-un-anno/programma-nov-25-gen-26/gianni-riotta.html"
+          }
+        ]
+      }
+    }
+  ]
+}

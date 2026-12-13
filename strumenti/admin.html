@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Backup e importazione</title>
+<style>
+:root{--bg:#f3efe7;--surface:#fffdf8;--ink:#1b2030;--muted:#5b6074;--line:#ddd4c6;--c671:#2340c9;--warn:#a1301a;--ok:#0d7766}
+@media (prefers-color-scheme: dark){:root{--bg:#13151c;--surface:#1d202a;--ink:#ecebf2;--muted:#a3a6b8;--line:#333748;--c671:#94a9ff;--warn:#ff9f86;--ok:#5cd3bf}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 48px}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{margin:0;font-size:28px}
+section{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c671);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:19px}
+p{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0;flex:1 1 220px}
+button{font:600 15px system-ui,sans-serif;background:var(--c671);color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.msg{font-size:14px;color:var(--warn);white-space:pre-wrap}
+.msg.ok{color:var(--ok)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Backup e importazione dati</h1>
+  <p>Pagina di servizio per chi gestisce l’app. Usa lo stesso accesso della pagina principale: se sei già entrato lì, qui sei già collegato.</p>
+
+  <section id="login" hidden>
+    <h2>Accedi</h2>
+    <form class="row" id="lform"><input id="lmail" type="email" placeholder="La tua email" autocomplete="email"><button type="submit">Mandami il link</button></form>
+    <div class="msg" id="lmsg"></div>
+  </section>
+
+  <section id="bk" hidden>
+    <h2>1 · Scarica un backup</h2>
+    <p>Scarica in un file JSON tutto il contenuto del database: maschere, personale, turni, calendario progetti, sedi scelte a mano, orari di lavoro. Fallo sempre prima di importare o di modificare i dati a mano.</p>
+    <div class="row"><button id="bkbtn" type="button">Scarica backup JSON</button></div>
+    <div class="msg" id="bkmsg"></div>
+  </section>
+
+  <section id="imp" hidden>
+    <h2>2 · Importa un file JSON</h2>
+    <p>Per l’importazione iniziale scegli <code>seed-data.json</code>; per ripristinare scegli un file di backup. I documenti con lo stesso nome vengono sostituiti, gli altri restano come sono. Il pulsante si attiva solo dopo aver scaricato un backup.</p>
+    <div class="row"><input id="file" type="file" accept=".json,application/json"><button id="impbtn" type="button" disabled>Importa</button></div>
+    <div class="msg" id="impmsg"></div>
+  </section>
+
+  <p id="who"></p>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const COLLS=["roster","giorni","extra","sedi","lavoro"];
+const CFG=window.FIREBASE_CONFIG;
+let backupDone=false;
+const today=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});
+
+if(!window.firebase||!CFG||/INCOLLA/.test(CFG.apiKey||"")){
+  $("#who").textContent="Firebase non è ancora configurato: compila firebase-config.js.";
+} else {
+  firebase.initializeApp(CFG);
+  const auth=firebase.auth(), db=firebase.firestore();
+
+  /* accesso con link via email (stesso sistema della pagina principale) */
+  let pending=auth.isSignInWithEmailLink(location.href)?location.href:null;
+  const finish=async email=>{
+    try{ await auth.signInWithEmailLink(email,pending); }catch(e){ $("#lmsg").textContent="Accesso non riuscito ("+e.code+")."; }
+    pending=null; history.replaceState(null,"",location.pathname);
+  };
+  if(pending){ const m=localStorage.getItem("gres-email"); if(m) finish(m); }
+  $("#lform").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const email=$("#lmail").value.trim().toLowerCase(); if(!email) return;
+    localStorage.setItem("gres-email",email);
+    if(pending){ finish(email); return; }
+    try{ await auth.sendSignInLinkToEmail(email,{url:location.origin+location.pathname,handleCodeInApp:true});
+      $("#lmsg").className="msg ok"; $("#lmsg").textContent="Link mandato a "+email+"."; }
+    catch(err){ $("#lmsg").textContent="Non è stato possibile mandare il link ("+err.code+")."; }
+  });
+  auth.onAuthStateChanged(u=>{
+    $("#login").hidden=!!u; $("#bk").hidden=!u; $("#imp").hidden=!u;
+    $("#who").textContent=u?"Collegato come "+u.email:"";
+  });
+
+  /* backup: legge tutte le raccolte e scarica un file */
+  $("#bkbtn").addEventListener("click",async()=>{
+    const msg=$("#bkmsg"); msg.className="msg"; msg.textContent="Lettura in corso…";
+    try{
+      const out={esportato:new Date().toISOString(),progetto:CFG.projectId};
+      let n=0;
+      for(const c of COLLS){
+        const snap=await db.collection(c).get({source:"server"});
+        out[c]={}; snap.docs.forEach(d=>{ out[c][d.id]=d.data(); n++; });
+      }
+      const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+      const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+      a.download="backup-gres-"+today()+".json"; document.body.append(a); a.click(); a.remove();
+      backupDone=true; $("#impbtn").disabled=!$("#file").files.length;
+      msg.className="msg ok"; msg.textContent="Backup scaricato: "+n+" documenti.";
+    }catch(e){ msg.textContent="Backup non riuscito ("+(e.code||e.message)+"). Non importare nulla finché il backup non riesce."; }
+  });
+
+  $("#file").addEventListener("change",()=>{ $("#impbtn").disabled=!backupDone||!$("#file").files.length; });
+
+  /* importazione: accetta il formato del backup ({raccolta:{id:dati}}).
+     Per "lavoro" accetta anche {giorno:["09:30","15:30"]} oltre a {giorno:{from,to}}. */
+  function normalize(raw){
+    const writes=[]; const skipped=[];
+    for(const c of Object.keys(raw)){
+      const v=raw[c];
+      if(!COLLS.includes(c)){ if(v&&typeof v==="object") skipped.push(c); continue; }
+      if(!v||typeof v!=="object"||Array.isArray(v)) throw new Error("La raccolta “"+c+"” non è nel formato {id: dati}.");
+      for(const id of Object.keys(v)){
+        let d=v[id];
+        if(c==="lavoro"&&Array.isArray(d)) d={from:d[0],to:d[1]};
+        if(!d||typeof d!=="object"||Array.isArray(d)) throw new Error("Documento non valido: "+c+"/"+id);
+        if(!/^[A-Za-z0-9_.:+~@-]{1,200}$/.test(id)) throw new Error("Nome documento non valido: "+c+"/"+id);
+        writes.push({c,id,d});
+      }
+    }
+    return {writes,skipped};
+  }
+  $("#impbtn").addEventListener("click",async()=>{
+    const msg=$("#impmsg"); msg.className="msg"; msg.textContent="";
+    if(!backupDone){ msg.textContent="Scarica prima il backup."; return; }
+    let parsed;
+    try{ parsed=normalize(JSON.parse(await $("#file").files[0].text())); }
+    catch(e){ msg.textContent="File non valido: "+e.message; return; }
+    const count={}; parsed.writes.forEach(w=>count[w.c]=(count[w.c]||0)+1);
+    const sum=Object.entries(count).map(([c,n])=>c+": "+n).join(", ")||"nessun documento";
+    if(!confirm("Importo questi documenti nel database condiviso?\n"+sum+"\n\nI documenti con lo stesso nome verranno sostituiti.")) return;
+    try{
+      for(let i=0;i<parsed.writes.length;i+=400){
+        const b=db.batch();
+        parsed.writes.slice(i,i+400).forEach(w=>b.set(db.collection(w.c).doc(w.id),w.d));
+        await b.commit();
+      }
+      msg.className="msg ok";
+      msg.textContent="Importati: "+sum+"."+(parsed.skipped.length?"\nIgnorate (non usate dalla pagina): "+parsed.skipped.join(", "):"");
+    }catch(e){ msg.textContent="Importazione non riuscita ("+(e.code||e.message)+"). Il backup appena scaricato contiene i dati di prima."; }
+  });
+}
+</script>
+</body>
+</html>

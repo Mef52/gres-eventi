@@ -1,0 +1,3 @@
+# fine riga LF ovunque (lo script .githooks/pre-commit non funziona con CRLF)
+* text=auto eol=lf
+*.png binary
