@@ -4,7 +4,7 @@
    - caratteri di Google Fonts: copia salvata, aggiornata in sottofondo.
    Il database (Firestore) e l'accesso non passano di qui: hanno una loro cache offline.
    Quando cambi questo file, aumenta VERSIONE. */
-const VERSIONE = "v2";
+const VERSIONE = "v3";
 const CACHE = "gres-" + VERSIONE;
 const FB = "https://www.gstatic.com/firebasejs/10.14.1/";
 const BASE = [
@@ -63,8 +63,14 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
-    /* apertura della pagina (anche dal link di accesso con parametri): sempre index.html */
-    if (req.mode === "navigate") { e.respondWith(primaRete(req, new URL("index.html", self.registration.scope).href)); return; }
+    /* apertura di una pagina (anche dal link di accesso con parametri): ogni pagina ha la sua copia offline */
+    if (req.mode === "navigate") {
+      const base = new URL(self.registration.scope).pathname;
+      const rel = url.pathname.startsWith(base) ? url.pathname.slice(base.length) : null;
+      if (rel === "" || rel === "index.html") { e.respondWith(primaRete(req, new URL("index.html", self.registration.scope).href)); return; }
+      if (rel === "anteprima/" || rel === "anteprima/index.html") { e.respondWith(primaRete(req, new URL("anteprima/index.html", self.registration.scope).href)); return; }
+      return; /* altre pagine (es. strumenti/): sempre in rete */
+    }
     if (/\/(index\.html|firebase-config\.js|events\.json|manifest\.webmanifest)$/.test(url.pathname)) { e.respondWith(primaRete(req)); return; }
     if (url.pathname.includes("/icone/")) { e.respondWith(primaCache(req)); return; }
     return; /* il resto (es. strumenti/) va sempre in rete */
