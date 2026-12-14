@@ -558,6 +558,21 @@ button.rl:focus-visible{outline:3px solid var(--c671);outline-offset:2px;border-
 footer{border-top:1px solid var(--line);padding-top:18px;gap:10px}
 footer p{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
 #login{border-top:4px solid var(--c671)}
+/* ---- pannello Contatti (si apre dalla barra in basso) ---- */
+.tabbar{grid-template-columns:repeat(4,1fr)}
+#cdlg{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(780px,100%);max-width:100%;max-height:88vh;overflow:auto;
+  border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--surface);color:var(--ink)}
+#cdlg::backdrop{background:rgb(10 12 14 / .45)}
+#cdlg .dhead{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+#cdlg h2{font-family:var(--f-display);font-weight:900;font-stretch:112%;font-size:22px;margin:0}
+#cdlg .dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 24px;padding:4px 16px 18px}
+#cdlg h3{font-size:17px;margin:12px 0 2px;padding-left:10px;border-left:4px solid var(--c671)}
+#cdlg .ccafe h3{border-left-color:var(--plus)}
+#cdlg .clist li{grid-template-columns:minmax(0,1fr);grid-template-areas:"lab" "val" "act";gap:2px;padding:10px 0}
+#cdlg .clist code{font-size:16px}
+#cdlg .cact{grid-area:act;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#cdlg .cact .btn{padding:8px 14px;font-size:14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+#cdlg .cact .cbtn{grid-area:auto}
 </style>
 
 <div class="app">
@@ -661,29 +676,6 @@ footer p{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
       <ul class="names" id="wnames" aria-live="polite"></ul>
     </details>
 
-    <section class="contacts" aria-labelledby="ch">
-      <h2 id="ch">Contatti</h2>
-      <div class="cgrid">
-        <div class="cbox c671"><h3>gres art 671</h3>
-          <div class="cgroup"><p class="label">Telefono</p><ul class="clist">
-            <li><span class="clab">Telefono e WhatsApp</span><code>+39 352 2832734</code><button class="btn alt cbtn" type="button" onclick="copy(this.previousElementSibling.textContent,this)">Copia</button></li>
-          </ul></div>
-          <div class="cgroup"><p class="label">Mail</p><ul class="clist">
-            <li><span class="clab">Informazioni</span><code>info@gresart671.org</code><button class="btn alt cbtn" type="button" onclick="copy(this.previousElementSibling.textContent,this)">Copia</button></li>
-            <li><span class="clab">Prenotazioni (es. Dance Well)</span><code>desk@gresart671.org</code><button class="btn alt cbtn" type="button" onclick="copy(this.previousElementSibling.textContent,this)">Copia</button></li>
-          </ul></div>
-        </div>
-        <div class="cbox ccafe"><h3>gres cafè</h3>
-          <div class="cgroup"><p class="label">Telefono</p><ul class="clist">
-            <li><span class="clab">Informazioni e prenotazioni</span><code>+39 324 0119876</code><button class="btn alt cbtn" type="button" onclick="copy(this.previousElementSibling.textContent,this)">Copia</button></li>
-          </ul></div>
-          <div class="cgroup"><p class="label">Mail</p><ul class="clist">
-            <li><span class="clab">Informazioni</span><code>grescafe@lovebanqueting.it</code><button class="btn alt cbtn" type="button" onclick="copy(this.previousElementSibling.textContent,this)">Copia</button></li>
-          </ul></div>
-        </div>
-      </div>
-    </section>
-
     <footer>
       <h2>Informazioni</h2>
       <p>Gres art 671 è il centro per l’arte contemporanea ricavato in una fabbrica ottocentesca in via S. Bernardino 141, a Bergamo. Gres+ è il nuovo spazio per concerti, incontri e performance, inaugurato il 13 e 14 novembre.</p>
@@ -699,7 +691,31 @@ footer p{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
   <button type="button" data-tab="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7 14h4"/></svg>Programma</button>
   <button type="button" data-tab="proj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 14v6M14 17h6"/></svg>Progetti</button>
   <button type="button" data-tab="gest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Gestione</button>
+  <button type="button" id="cbtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 005.6 5.6l1.4-2.3 4.5 1.8V18a2.5 2.5 0 01-2.5 2.5A16.5 16.5 0 012.5 6 2.5 2.5 0 015 3.5z"/></svg>Contatti</button>
 </nav>
+<dialog id="cdlg" aria-labelledby="ch">
+  <div class="dhead"><h2 id="ch">Contatti</h2><button class="btn alt" id="cclose" type="button">Chiudi</button></div>
+  <div class="dcols">
+    <section class="cven c671" aria-labelledby="c1"><h3 id="c1">gres art 671</h3>
+      <ul class="clist">
+        <li><span class="clab">Telefono e WhatsApp</span><code>+39 352 2832734</code>
+          <span class="cact"><a class="btn" href="tel:+393522832734">Chiama</a><a class="btn" href="https://wa.me/393522832734" target="_blank" rel="noopener">WhatsApp</a><button class="btn alt cbtn" type="button" onclick="copy('+39 352 2832734',this)">Copia</button></span></li>
+        <li><span class="clab">Informazioni</span><code>info@gresart671.org</code>
+          <span class="cact"><a class="btn" href="mailto:info@gresart671.org">Scrivi</a><button class="btn alt cbtn" type="button" onclick="copy('info@gresart671.org',this)">Copia</button></span></li>
+        <li><span class="clab">Prenotazioni (es. Dance Well)</span><code>desk@gresart671.org</code>
+          <span class="cact"><a class="btn" href="mailto:desk@gresart671.org">Scrivi</a><button class="btn alt cbtn" type="button" onclick="copy('desk@gresart671.org',this)">Copia</button></span></li>
+      </ul>
+    </section>
+    <section class="cven ccafe" aria-labelledby="c2"><h3 id="c2">gres cafè</h3>
+      <ul class="clist">
+        <li><span class="clab">Informazioni e prenotazioni</span><code>+39 324 0119876</code>
+          <span class="cact"><a class="btn" href="tel:+393240119876">Chiama</a><button class="btn alt cbtn" type="button" onclick="copy('+39 324 0119876',this)">Copia</button></span></li>
+        <li><span class="clab">Informazioni</span><code>grescafe@lovebanqueting.it</code>
+          <span class="cact"><a class="btn" href="mailto:grescafe@lovebanqueting.it">Scrivi</a><button class="btn alt cbtn" type="button" onclick="copy('grescafe@lovebanqueting.it',this)">Copia</button></span></li>
+      </ul>
+    </section>
+  </div>
+</dialog>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -724,10 +740,10 @@ const TODAY=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});
 const PLACES=[["plus","gres+"],["portico","portico"],["terrazza","terrazza"],["muro","muro"],["mostra","mostra"],["cafe","gres cafè"],["giardino","giardino"]];
 const PLACE_LABEL=Object.fromEntries(PLACES); PLACE_LABEL["671"]="gres art 671";
 
-const state = {day:"", roster:[], staff:[], extra:[], venues:{}, work:{}, editing:null, editShift:null, draft:null, days:{}, filter:"all", open:new Set(), db:null, queue:{}};
+const state = {day:"", roster:[], staff:[], extra:[], venues:{}, work:{}, editing:null, editShift:null, draft:null, days:{}, filter:"all", tab:"prog", vf:"all", autoDay:true, open:new Set(), db:null, queue:{}};
 const LS_KEY = "gres-maschere-v3";
 /* le schede evento aperte si richiudono da sole quando escono dallo schermo */
-const evIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es=>{ es.forEach(en=>{ if(!en.isIntersecting && en.target.open) en.target.open=false; }); }) : null;
+const evIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es=>{ es.forEach(en=>{ if(!en.isIntersecting && en.target.open && !en.target.dataset.hold) en.target.open=false; }); }) : null;
 const $ = (s,r=document)=>r.querySelector(s);
 let occCache=null;
 function setExtra(list){ state.extra=list; occCache=null; }
@@ -788,7 +804,7 @@ function dayShifts(date){ const l=state.days[date]||[]; return (state.filter==="
 
 function copy(text, btn){
   const done=()=>{const t=btn.textContent;btn.textContent="Copiato";setTimeout(()=>btn.textContent=t,1500)};
-  const sel=()=>{ const c=btn.parentNode.querySelector("code"); const r=document.createRange(); r.selectNodeContents(c); const s=getSelection(); s.removeAllRanges(); s.addRange(r); };
+  const sel=()=>{ const c=(btn.closest("li")||btn.parentNode).querySelector("code"); const r=document.createRange(); r.selectNodeContents(c); const s=getSelection(); s.removeAllRanges(); s.addRange(r); };
   try{ navigator.clipboard.writeText(text).then(done,sel); }catch(e){ sel(); }
 }
 
@@ -850,7 +866,10 @@ function dayBlock(date){
   return d;
 }
 
+/* all'apertura: oggi, o il primo giorno con qualcosa; smette appena scegli tu un giorno */
+function firstDay(){ return allGroups().map(g=>g.g).find(d=>d!=="rec"&&d>=TODAY&&dayHasItems(d))||""; }
 function render(){
+  if(state.autoDay&&state.tab!=="gest") state.day=firstDay();
   const list=$("#list"); list.replaceChildren();
   const cal=state.filter==="cal";
   let n=0;
@@ -858,16 +877,18 @@ function render(){
     if(g.g==="rec"){ if(cal||state.day) continue; }
     else if(g.g<TODAY||(state.day&&g.g!==state.day)) continue;
     const evs=cal?[]:EVENTS.filter(e=>e.g===g.g&&visibleEv(e));
-    const xs=cal&&g.g!=="rec"?extraFor(g.g):[];
+    /* progetti sempre (anche nel Programma, senza filtro per sede); turni: nel Programma tutti quelli del giorno */
+    const xs=g.g!=="rec"?extraFor(g.g):[];
+    const sh=g.g==="rec"?[]:cal?freeShifts(g.g):dayShifts(g.g).filter(s=>!s.tbd);
     const hasShifts=cal&&g.g!=="rec"&&freeShifts(g.g).length>0;
-    if(!evs.length && !hasShifts && !xs.length) continue;
-    n+=evs.length+xs.length;
+    if(!evs.length && !hasShifts && !xs.length && !sh.length) continue;
+    n+=evs.length+(cal?xs.length:0);
     list.append(h("section",{class:"day"+(g.g==="rec"?" rec":"")},
       h("div",{class:"day-h"},h("h2",null,friendly(g.g,g.title)),g.note&&!cal?h("span",null,g.note):null),
-      g.g!=="rec"?board(g.g,evs,xs,cal?freeShifts(g.g):dayShifts(g.g)):null,
+      g.g!=="rec"?board(g.g,evs,xs,sh):null,
       hasShifts?dayBlock(g.g):null,
       evs.map(card),
-      xs.length?h("div",{class:"dcards"},xs.map(x=>xcard(x,g.g))):null));
+      cal&&xs.length?h("div",{class:"dcards"},xs.map(x=>xcard(x,g.g))):null));
   }
   renderStrip();
   /* "Sempre in corso" in fondo: prima vengono i giorni con il loro tabellone */
@@ -875,7 +896,9 @@ function render(){
   if(cal&&list.children.length) list.prepend(h("div",{class:"legend","aria-label":"Colori dei luoghi"},
     PLACES.map(([id,l])=>h("span",{class:"tag pl",style:"--c:var(--pl-"+id+")"},l))));
   if(!list.children.length&&cal) list.append(h("p",{class:"empty"},"Nessun evento o turno nel calendario progetti. Aggiungi un evento dalla sezione qui sopra."));
-  if(!n&&state.day&&!cal) list.append(h("p",{class:"empty"},"Nessun evento il "+dayTitle(state.day).toLowerCase()+"."));
+  if(!n&&state.day&&!cal) list.append(h("p",{class:"empty"},list.querySelector(".board")
+    ?"Nessun evento pubblico questo giorno: nel tabellone ci sono progetti e turni."
+    :"Nessun evento il "+dayTitle(state.day).toLowerCase()+"."));
   $("#count").textContent=n+(n===1?" evento":" eventi");
   $("#dlabel").textContent=state.day?friendly(state.day,dayTitle(state.day)):"Scegli un giorno";
   $("#dclr").hidden=!state.day;
@@ -890,7 +913,8 @@ function board(date,evs,xs,shifts){
   if(w) rows.push({k:"w",a:tmin(w[0]),b:tmin(w[1]),tm:w[0]+"–"+w[1],t:"Il tuo orario di lavoro"});
   const items=[];
   evs.forEach(e=>{ const [a,b]=span({from:e.slot[0],to:e.slot[1]}); items.push({k:"e",v:evVenue(e),a,b,tm:e.times.join(" "),t:e.title,go:"ev-"+e.id}); });
-  xs.forEach(x=>{ const [a,b]=span(x); const p=(x.places||[])[0]; items.push({k:"x",c:p?"var(--pl-"+p+")":"var(--muted)",a,b,tm:x.from+"–"+x.to,t:x.title,go:"ev-x-"+x.id+"-"+date}); });
+  xs.forEach(x=>{ const [a,b]=span(x); const p=(x.places||[])[0]; items.push({k:"x",c:p?"var(--pl-"+p+")":"var(--muted)",a,b,tm:x.from+"–"+x.to,t:x.title,go:"ev-x-"+x.id+"-"+date,
+    proj:state.filter!=="cal"}); });
   (shifts||[]).filter(s=>!s.tbd).forEach(s=>{ const [a,b]=span(s); items.push({k:"s",v:s.venue,a,b,tm:s.from+"–"+s.to,
     t:"Turno "+venueLabel(s.venue)+": "+(s.names.length?s.names.join(", "):"nessun nome")+(s.sub?" (sostituto "+s.sub+")":"")}); });
   if(!items.length) return null;
@@ -900,15 +924,20 @@ function board(date,evs,xs,shifts){
   B=Math.min(B,26*60); A=Math.max(A,6*60);
   const hours=(B-A)/60, pos=m=>((Math.min(Math.max(m,A),B)-A)/(B-A)*100);
   const step=hours>12?3:2, ticks=[];
-  for(let m=A;m<=B;m+=step*60) ticks.push(m);
-  if(B-ticks[ticks.length-1]>=step*60*.75) ticks.push(B);
+  /* tacche sulle ore tonde (9, 12, 15…), con inizio e fine della scala se non troppo vicini */
+  const S=step*60;
+  for(let m=Math.ceil(A/S)*S;m<=B;m+=S) ticks.push(m);
+  if(!ticks.length||ticks[0]-A>=S*.6) ticks.unshift(A);
+  if(B-ticks[ticks.length-1]>=S*.6) ticks.push(B);
   const hh=m=>m===1440?"24":String(Math.floor(m/60)%24)+(m%60?":"+String(m%60).padStart(2,"0"):"");
   const axis=h("div",{class:"axis","aria-hidden":"true"},ticks.map(m=>h("span",{style:"left:"+pos(m)+"%"},hh(m))));
   const ol=h("ol",{class:"rows"});
   rows.forEach(r=>{
     const cls="r "+r.k+(r.v?" v"+({"671":"671","plus":"plus"}[r.v]||"q"):"");
     const label=[h("time",null,r.tm),h("span",{class:"rt"},r.t)];
-    const lab=r.go?h("button",{type:"button",class:"rl",onclick:()=>openCard(r.go)},label):h("div",{class:"rl"},label);
+    /* un progetto toccato nel Programma apre la scheda Progetti su quel giorno e su quel progetto */
+    const go=()=>{ if(r.proj){ state.day=date; state.autoDay=false; setTab("proj",true); } openCard(r.go); };
+    const lab=r.go?h("button",{type:"button",class:"rl",onclick:go},label):h("div",{class:"rl"},label);
     const seg=h("span",{class:"seg",style:"left:"+pos(r.a)+"%;width:"+Math.max(pos(r.b)-pos(r.a),1)+"%"+(r.c?";--c:"+r.c:"")});
     ol.append(h("li",{class:cls},lab,h("div",{class:"trk"},seg)));
   });
@@ -920,13 +949,13 @@ function openCard(id){
   d.open=true;
   const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   d.scrollIntoView({behavior:still?"auto":"smooth",block:"start"});
-  d.classList.add("flash"); setTimeout(()=>d.classList.remove("flash"),1200);
+  d.dataset.hold="1"; d.classList.add("flash"); setTimeout(()=>{ d.classList.remove("flash"); delete d.dataset.hold; },1500);
 }
 
 /* ---------- striscia dei giorni ---------- */
 function renderStrip(){
   const s=$("#strip"); if(!s) return;
-  const sel=(d)=>{ state.day=d; render(); window.scrollTo({top:0}); };
+  const sel=(d)=>{ state.day=d; state.autoDay=false; render(); window.scrollTo({top:0}); };
   const all=h("button",{type:"button",class:"tile all","aria-pressed":state.day?"false":"true",onclick:()=>sel("")},"Tutti");
   const days=allGroups().filter(g=>g.g!=="rec"&&g.g>=TODAY&&dayHasItems(g.g)).map(g=>g.g).slice(0,30);
   if(state.day&&!days.includes(state.day)) days.push(state.day), days.sort();
@@ -1474,7 +1503,7 @@ let calM=null;
 const pad2=n=>String(n).padStart(2,"0");
 function dayHasItems(d){
   if(state.filter==="cal") return extraFor(d).length>0 || freeShifts(d).length>0;
-  return EVENTS.some(e=>e.g===d&&visibleEv(e));
+  return EVENTS.some(e=>e.g===d&&visibleEv(e)) || extraFor(d).length>0 || dayShifts(d).some(s=>!s.tbd);
 }
 function closeCal(){ $("#calpop").hidden=true; $("#calbtn").setAttribute("aria-expanded","false"); }
 function buildCal(){
@@ -1495,11 +1524,11 @@ function buildCal(){
     const date=calM+"-"+pad2(d);
     const b=h("button",{type:"button",class:"cd"+(date===state.day?" sel":"")+(dayHasItems(date)?" has":"")+(date===TODAY?" today":""),"aria-label":dayTitle(date)+(dayHasItems(date)?", con eventi":"")},String(d));
     b.disabled=date<TODAY;
-    b.addEventListener("click",()=>{ state.day=date; closeCal(); render(); });
+    b.addEventListener("click",()=>{ state.day=date; state.autoDay=false; closeCal(); render(); });
     grid.append(b);
   }
   pop.append(head,grid,h("div",{class:"cfoot"},h("span",{class:"cleg"},"Il punto indica i giorni con eventi"),
-    h("button",{type:"button",class:"btn alt",onclick:()=>{ state.day=""; closeCal(); render(); }},"Tutti i giorni")));
+    h("button",{type:"button",class:"btn alt",onclick:()=>{ state.day=""; state.autoDay=false; closeCal(); render(); }},"Tutti i giorni")));
 }
 $("#calbtn").addEventListener("click",()=>{
   const pop=$("#calpop");
@@ -1508,7 +1537,7 @@ $("#calbtn").addEventListener("click",()=>{
 });
 document.addEventListener("click",e=>{ if(!$("#calpop").hidden && !e.composedPath().includes($(".dpick"))) closeCal(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("#calpop").hidden){ closeCal(); $("#calbtn").focus(); } });
-$("#dclr").addEventListener("click",()=>{ state.day=""; render(); });
+$("#dclr").addEventListener("click",()=>{ state.day=""; state.autoDay=false; render(); });
 $("#rform").addEventListener("submit",e=>{e.preventDefault();addRoster()});
 $("#sform2").addEventListener("submit",e=>{e.preventDefault();addStaff()});
 PLACES.forEach(([id,l])=>$("#x-placebox").append(h("label",{class:"pl",style:"--c:var(--pl-"+id+")"},h("input",{type:"checkbox",name:"place",value:id}),l)));
@@ -1690,12 +1719,17 @@ function setTab(t,keep){
   document.body.dataset.tab=t;
   document.querySelectorAll(".tabbar button").forEach(b=>{ if(b.dataset.tab===t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   const f=t==="proj"?"cal":state.vf;
-  if(state.filter!==f){ state.filter=f; if(!keep) state.day=""; }
+  if(state.filter!==f){ state.filter=f; if(!keep) state.autoDay=true; }
   lsSet("gres-scheda",t);
   render();
   if(changed&&!keep) window.scrollTo({top:0});
 }
-document.querySelectorAll(".tabbar button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+document.querySelectorAll(".tabbar button[data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+/* pannello Contatti */
+{ const dlg=$("#cdlg");
+  $("#cbtn").addEventListener("click",()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
+  $("#cclose").addEventListener("click",()=>dlg.close());
+  dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); }); }
 setTab(lsGet("gres-scheda")||"prog",true);
 </script>
 
