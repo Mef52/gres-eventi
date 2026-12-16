@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-13",
+  "aggiornato": "2026-12-16",
   "fonte": "https://gresart671.org/calendario/",
   "groups": [
     {
@@ -89,6 +89,34 @@
             "u": "https://ticket.gresart671.org/acquisto/visita-guidata-museum-dreams.aspx"
           }
         ]
+      }
+    },
+    {
+      "id": "cece-simo",
+      "g": "rec",
+      "times": [
+        "Mer–Sab pranzo e cena",
+        "Dom pranzo"
+      ],
+      "wsub": "fino al 10 gennaio 2027",
+      "venue": "671",
+      "kind": "Ristorante pop-up",
+      "slot": [
+        "12:00",
+        "22:00"
+      ],
+      "bk": {
+        "t": "A pagamento · prenotazione al telefono",
+        "need": true
+      },
+      "title": "Cece Simo Winter Edition",
+      "sub": "Locanda Cece Simo · ristorante temporaneo · fino al 10 gennaio 2027",
+      "desc": [
+        "Un ristorante temporaneo (pop-up) dentro gres art 671, aperto dal 12 dicembre 2026 al 10 gennaio 2027. Lo gestisce la Locanda Cece Simo, un locale storico di Bergamo nato nel 2001 e legato alla cucina italiana tradizionale.",
+        "Il menu è nuovo e pensato per l’inverno, con un’atmosfera ispirata alla montagna: piatti da dividere al tavolo, primi, secondi e un percorso degustazione di cinque portate."
+      ],
+      "book": {
+        "text": "Per informazioni e prenotazioni chiama il numero 324 0119876. Aperto da mercoledì a sabato a pranzo e a cena, la domenica solo a pranzo. Aperture in più per le feste: 21 e 22 dicembre a cena; 28 e 29 dicembre a pranzo e a cena; 31 dicembre, 6 e 7 gennaio a pranzo. Chiuso il 25 dicembre e l’1 gennaio. La pagina non indica un prezzo né gli orari precisi di pranzo e cena."
       }
     },
     {
