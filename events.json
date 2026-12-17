@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-16",
+  "aggiornato": "2026-12-17",
   "fonte": "https://gresart671.org/calendario/",
   "groups": [
     {
@@ -117,39 +117,6 @@
       ],
       "book": {
         "text": "Per informazioni e prenotazioni chiama il numero 324 0119876. Aperto da mercoledì a sabato a pranzo e a cena, la domenica solo a pranzo. Aperture in più per le feste: 21 e 22 dicembre a cena; 28 e 29 dicembre a pranzo e a cena; 31 dicembre, 6 e 7 gennaio a pranzo. Chiuso il 25 dicembre e l’1 gennaio. La pagina non indica un prezzo né gli orari precisi di pranzo e cena."
-      }
-    },
-    {
-      "id": "yoga",
-      "g": "rec",
-      "times": [
-        "Mer 18:30"
-      ],
-      "wsub": "fino al 16 dicembre 2026",
-      "venue": "671",
-      "kind": "Laboratorio",
-      "slot": [
-        "18:30",
-        "19:30"
-      ],
-      "bk": {
-        "t": "A pagamento · prenotazione online",
-        "need": true
-      },
-      "title": "Pratica di yoga",
-      "sub": "Vinyasa yoga con Gaia Bertoli · ogni mercoledì · circa 60 minuti",
-      "desc": [
-        "Un’ora di Vinyasa, uno yoga dinamico in cui una sequenza di posizioni scorre seguendo il respiro. Serve per lavorare su forza, flessibilità e concentrazione.",
-        "È aperto a tutti, anche a chi non ha mai fatto yoga. Porta il tuo tappetino e gli eventuali accessori."
-      ],
-      "book": {
-        "text": "Prenotazione online. Costo: 15 € a lezione (10 € per i member) oppure 45 € per 4 lezioni (30 € per i member). Ogni lezione è confermata solo se ci sono almeno 3 partecipanti. Per domande: telefono o WhatsApp +39 352 2832734 negli orari di apertura.",
-        "links": [
-          {
-            "l": "Prenota una lezione",
-            "u": "https://ticket.gresart671.org/acquisto/evento.aspx?ID=12237"
-          }
-        ]
       }
     },
     {
