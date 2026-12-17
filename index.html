@@ -252,7 +252,8 @@ button.rl:hover .rt{text-decoration:underline}
 .neon.on .knob::after{transform:translateX(12px);background:#fff}
 
 /* ---- calendario a tendina ---- */
-.calpop{position:absolute;top:calc(100% + 8px);right:0;z-index:1040;background:var(--tblr-bg-surface);border:1px solid var(--tblr-border-color);border-radius:10px;padding:12px;box-shadow:0 12px 32px rgba(20,24,40,.2);width:min(310px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px}
+.calpop{position:absolute;top:calc(100% + 8px);left:0;right:auto;z-index:1040;background:var(--tblr-bg-surface);border:1px solid var(--tblr-border-color);border-radius:10px;padding:12px;box-shadow:0 12px 32px rgba(20,24,40,.2);width:min(310px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px}
+@media (min-width:768px){.calpop{left:auto;right:0}}
 .chead{display:flex;align-items:center;justify-content:space-between}
 .chead strong{text-transform:capitalize}
 .cnav{width:34px;height:34px;border:1px solid var(--tblr-border-color);background:transparent;color:var(--tblr-body-color);border-radius:50%;font-size:20px;line-height:1}
