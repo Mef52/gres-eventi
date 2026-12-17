@@ -4,15 +4,19 @@
    - caratteri di Google Fonts: copia salvata, aggiornata in sottofondo.
    Il database (Firestore) e l'accesso non passano di qui: hanno una loro cache offline.
    Quando cambi questo file, aumenta VERSIONE. */
-const VERSIONE = "v3";
+const VERSIONE = "v4";
 const CACHE = "gres-" + VERSIONE;
 const FB = "https://www.gstatic.com/firebasejs/10.14.1/";
+const TABLER = "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/";
 const BASE = [
   "./", "index.html", "manifest.webmanifest", "firebase-config.js", "events.json",
   "icone/icona-192.png", "icone/icona-512.png", "icone/icona-maskable-192.png", "icone/icona-maskable-512.png",
   "icone/apple-touch-icon.png", "icone/favicon-48.png",
-  FB + "firebase-app-compat.js", FB + "firebase-auth-compat.js", FB + "firebase-firestore-compat.js"
+  FB + "firebase-app-compat.js", FB + "firebase-auth-compat.js", FB + "firebase-firestore-compat.js",
+  TABLER + "dist/css/tabler.min.css"
 ];
+/* pagine con una propria copia offline (oltre alla principale) */
+const PAGINE = ["classica/", "anteprima/"];
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
@@ -68,13 +72,14 @@ self.addEventListener("fetch", e => {
       const base = new URL(self.registration.scope).pathname;
       const rel = url.pathname.startsWith(base) ? url.pathname.slice(base.length) : null;
       if (rel === "" || rel === "index.html") { e.respondWith(primaRete(req, new URL("index.html", self.registration.scope).href)); return; }
-      if (rel === "anteprima/" || rel === "anteprima/index.html") { e.respondWith(primaRete(req, new URL("anteprima/index.html", self.registration.scope).href)); return; }
+      const p = PAGINE.find(d => rel === d || rel === d + "index.html");
+      if (p) { e.respondWith(primaRete(req, new URL(p + "index.html", self.registration.scope).href)); return; }
       return; /* altre pagine (es. strumenti/): sempre in rete */
     }
     if (/\/(index\.html|firebase-config\.js|events\.json|manifest\.webmanifest)$/.test(url.pathname)) { e.respondWith(primaRete(req)); return; }
     if (url.pathname.includes("/icone/")) { e.respondWith(primaCache(req)); return; }
     return; /* il resto (es. strumenti/) va sempre in rete */
   }
-  if (url.href.startsWith(FB)) { e.respondWith(primaCache(req)); return; }
+  if (url.href.startsWith(FB) || url.href.startsWith(TABLER)) { e.respondWith(primaCache(req)); return; }
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") { e.respondWith(cacheAggiorna(req)); return; }
 });

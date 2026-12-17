@@ -21,7 +21,7 @@ Sito e app per Android con il programma degli eventi di **gres art 671** e **gre
 3. **ID documento** = la sua email **tutta in minuscolo**. Aggiungi un campo qualsiasi, per esempio `nome` = `Mario`.
 4. Mandagli l'indirizzo del sito: entra con quella email.
 
-Il nome che compare nei turni è un'altra cosa: si aggiunge dalla pagina, nelle sezioni **Maschere** o **Personale GRES**.
+Il nome che compare nei turni è un'altra cosa: si aggiunge dalla pagina, scheda **Gestione**, negli elenchi **Maschere** o **Personale GRES**.
 
 ## Togliere l'accesso a un collega
 
@@ -54,7 +54,7 @@ L'attività pianificata gira **su questo PC**: alle 9:00 il computer deve essere
 | turni per giorno | Firestore → `giorni/AAAA-MM-GG` |
 | Calendario progetti | Firestore → `extra` |
 | sede scelta a mano per eventi "da confermare" | Firestore → `sedi/eventi` (l'aggiornamento automatico non la tocca mai) |
-| orari di lavoro (colonnina oraria e asterisco verde) | Firestore → `lavoro/AAAA-MM-GG`, modificabili dalla pagina nella sezione **Orari di lavoro** |
+| orari di lavoro (fascia scura nel tabellone e asterisco verde) | Firestore → `lavoro/AAAA-MM-GG`, modificabili dalla pagina, scheda **Gestione**, sezione **Orari di lavoro** |
 | chi può entrare | Firestore → `ammessi` |
 | chi è entrato | Firebase → Authentication → Utenti |
 
@@ -68,7 +68,9 @@ I backup e `dati-privati/seed-data.json` contengono nomi di colleghi: **non vann
 
 | file | a cosa serve |
 |---|---|
-| `index.html` | la pagina |
+| `index.html` | la pagina (grafica gestionale con Tabler: menu laterale su computer, barra in basso su telefono; schede Programma, Progetti, Gestione e pannello Contatti) |
+| `classica/index.html` | la versione precedente della pagina, tenuta come riserva per qualche settimana |
+| `anteprima/index.html` | l'anteprima "tabellone" non scelta (si può togliere) |
 | `events.json` | programma eventi del sito |
 | `firebase-config.js` | indirizzo del progetto Firebase (non segreto) |
 | `firestore.rules` | regole di sicurezza del database (da incollare nella console) |
