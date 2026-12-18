@@ -20,6 +20,19 @@ service cloud.firestore {
       allow list, create, update, delete: if false;
     }
 
+    // account "sync-orari" (strumenti/sincronizza-lavoro.ps1): copia gli orari di lavoro dal Google Calendar.
+    // Può leggere e scrivere SOLO la raccolta "lavoro", e solo documenti { from, to, fonte } con nome AAAA-MM-GG.
+    function sync() {
+      return request.auth != null && request.auth.uid == 'M4w6kjJbfIPNw1tq9ZrOaNmjbi53';
+    }
+    match /lavoro/{giorno} {
+      allow read, delete: if sync();
+      allow create, update: if sync()
+        && giorno.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['from', 'to', 'fonte'])
+        && request.resource.data.from is string && request.resource.data.to is string;
+    }
+
     // dati della pagina: maschere, personale, turni, calendario progetti, sedi scelte a mano, orari di lavoro
     match /{raccolta}/{doc} {
       allow read, write: if ammesso()

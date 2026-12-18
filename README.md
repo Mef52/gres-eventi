@@ -45,6 +45,17 @@ Se un telefono viene perso o passa a un'altra persona: cancella l'email da `amme
 
 L'attività pianificata gira **su questo PC**: alle 9:00 il computer deve essere acceso e l'app Claude aperta.
 
+## Orari di lavoro dal Google Calendar
+
+Gli eventi **"Lavoro"** del calendario **Importanti** finiscono da soli negli orari di lavoro del sito (fascia scura nel tabellone, asterisco verde).
+
+- **Quando:** ogni giorno alle 8:00 e alle 14:00, con l'attività pianificata **"Sincronizza orari di lavoro GRES"** dell'app Claude (PC acceso, app aperta). Per farla subito: **Esegui ora**.
+- **Come:** Claude legge il calendario e scrive `dati-privati/lavoro-calendario.json`; lo script `strumenti/sincronizza-lavoro.ps1` fa un backup in `backup/`, scrive i giorni nuovi o cambiati e toglie quelli spariti dal calendario.
+- **Orari scritti a mano** nella pagina in un giorno senza "Lavoro" nel calendario non vengono mai toccati. In un giorno con "Lavoro" vince il calendario.
+- **Sicurezza:** usa l'account Firebase `sync-orari@gres-eventi.web.app`, che può leggere e scrivere **solo** gli orari di lavoro (regola in `firestore.rules`). La sua password è casuale, nessuno la conosce ed è salvata cifrata (Windows DPAPI) in `dati-privati/sync-lavoro.cred`, solo su questo PC.
+- **Per disattivarla:** sospendi l'attività pianificata. Per toglierla del tutto: cancella l'utente `sync-orari` in Firebase → Authentication e il file `dati-privati/sync-lavoro.cred`.
+- **Su un altro PC:** `powershell -NoProfile -ExecutionPolicy Bypass -File strumentiimposta-sync-lavoro.ps1` crea un nuovo account; poi va aggiornato il suo UID in `firestore.rules` e ripubblicata la regola.
+
 ## Dove si vedono i dati
 
 | cosa | dove |
@@ -77,6 +88,7 @@ I backup e `dati-privati/seed-data.json` contengono nomi di colleghi: **non vann
 | `manifest.webmanifest`, `sw.js`, `icone/` | app installabile e funzionamento senza rete |
 | `strumenti/admin.html` | backup e importazione dei dati |
 | `strumenti/verifica-eventi.ps1` | controllo di `events.json` prima del commit |
+| `strumenti/sincronizza-lavoro.ps1`, `strumenti/imposta-sync-lavoro.ps1` | orari di lavoro dal Google Calendar al sito |
 | `strumenti/disegna-icone.ps1` | ridisegna le icone |
 | `.githooks/pre-commit` | blocca i commit con `events.json` non valido |
 | `AGGIORNAMENTO.md` | istruzioni per l'aggiornamento del programma |
