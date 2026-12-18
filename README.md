@@ -54,7 +54,7 @@ Gli eventi **"Lavoro"** del calendario **Importanti** finiscono da soli negli or
 - **Orari scritti a mano** nella pagina in un giorno senza "Lavoro" nel calendario non vengono mai toccati. In un giorno con "Lavoro" vince il calendario.
 - **Sicurezza:** usa l'account Firebase `sync-orari@gres-eventi.web.app`, che può leggere e scrivere **solo** gli orari di lavoro (regola in `firestore.rules`). La sua password è casuale, nessuno la conosce ed è salvata cifrata (Windows DPAPI) in `dati-privati/sync-lavoro.cred`, solo su questo PC.
 - **Per disattivarla:** sospendi l'attività pianificata. Per toglierla del tutto: cancella l'utente `sync-orari` in Firebase → Authentication e il file `dati-privati/sync-lavoro.cred`.
-- **Su un altro PC:** `powershell -NoProfile -ExecutionPolicy Bypass -File strumentiimposta-sync-lavoro.ps1` crea un nuovo account; poi va aggiornato il suo UID in `firestore.rules` e ripubblicata la regola.
+- **Su un altro PC:** `powershell -NoProfile -ExecutionPolicy Bypass -File strumenti\imposta-sync-lavoro.ps1` crea un nuovo account; poi va aggiornato il suo UID in `firestore.rules` e ripubblicata la regola.
 
 ## Dove si vedono i dati
 
